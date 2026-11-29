@@ -1,6 +1,11 @@
 {% extends "base.html" %}
 {% load static %}
 {% block title %}Collection #{{ collection.pk }} · PaperLoop{% endblock %}
+{% block extra_head %}
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="{% static 'css/bd-location.css' %}?v=4">
+{% endblock %}
 
 {% block topbar_section %}Collections{% endblock %}
 {% block topbar_title %}{% if is_owner_institution %}Collection Tracking{% else %}Collection Management{% endif %}{% endblock %}
@@ -104,6 +109,16 @@
           </div>
         </section>
       {% endif %}
+
+      <section class="card-saas p-3 p-lg-4 mb-4" aria-labelledby="collection-route-map-title">
+        <h2 id="collection-route-map-title" class="h5 fw-bold mb-1">Collection route</h2>
+        <p class="small text-secondary mb-3">The line connects saved campus and recycler pins. The badge shows direct distance; road routing and ETA are unavailable.</p>
+        <div class="bd-loc-panel" data-bd-location-picker data-mode="display"
+             data-map-points='{{ map_points_json|escape }}' data-map-routes='{{ map_routes_json|escape }}'>
+          <div class="bd-loc-panel-header"><span class="bd-loc-panel-title">Campus pickup to recycler facility</span></div>
+          <div class="bd-map-box" data-bd-map></div>
+        </div>
+      </section>
 
       <!-- Context Cards & Actions Grid -->
       <div class="row g-4">
@@ -211,4 +226,7 @@
     </div>
   </div>
 </div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
+<script src="{% static 'js/bd-location-picker.js' %}?v=4" defer></script>
 {% endblock %}

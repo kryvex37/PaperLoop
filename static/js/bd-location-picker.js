@@ -1,5 +1,5 @@
 (() => {
-  const BD_DEFAULT_CENTER = [23.8103, 90.4125];
+  const BD_DEFAULT_CENTER = [24.31425, 88.341064];
   const BD_DEFAULT_ZOOM = 7;
 
   function escapeHtml(text) {
@@ -23,6 +23,7 @@
     const apiUpazilasTpl = root.dataset.apiUpazilas;
     const apiSearch = root.dataset.apiSearch;
     const apiReverse = root.dataset.apiReverse;
+    const displayMode = mode === "display";
 
     const divSelect = root.querySelector("[data-bd-division]");
     const distSelect = root.querySelector("[data-bd-district]");
@@ -101,9 +102,285 @@
       renderListingSummary();
     }
 
-    // --- Map initialization (Keyless OpenStreetMap Tiles) ---
+    // --- Shared 2D / 3D map surface ---
     let map = null;
     let marker = null;
+    let map3d = null;
+    let marker3d = null;
+    let selectedMapMode = "2d";
+    let tiltIsTopDown = false;
+    let initial3dCamera = null;
+
+    function setupMapControls() {
+      if (!mapContainer) return;
+      const shell = document.createElement("div");
+      shell.className = "bd-map-shell";
+      mapContainer.parentNode.insertBefore(shell, mapContainer);
+      shell.appendChild(mapContainer);
+      const toolbar = document.createElement("div");
+      toolbar.className = "bd-map-toolbar";
+      const toggle = document.createElement("div");
+      toggle.className = "bd-map-toggle";
+      toggle.setAttribute("role", "group");
+      toggle.setAttribute("aria-label", "Map display mode");
+      toggle.innerHTML = '<button type="button" class="is-active" data-map-mode="2d" aria-pressed="true">2D Map</button><button type="button" data-map-mode="3d" aria-pressed="false">3D Earth</button>';
+      toolbar.appendChild(toggle);
+      {
+        const controls = document.createElement("div");
+        controls.className = "bd-map-camera-controls";
+        controls.innerHTML = '<button type="button" data-camera="orbit">Orbit 360°</button><button type="button" data-camera="tilt">Top-Down</button><button type="button" data-camera="reset">Reset View</button>';
+        toolbar.appendChild(controls);
+      }
+      shell.insertBefore(toolbar, mapContainer);
+      const earth = document.createElement("div");
+      earth.className = "bd-map-box bd-map-box--earth";
+      earth.hidden = true;
+      earth.setAttribute("aria-label", "Interactive 3D Earth map");
+      earth.setAttribute("aria-live", "polite");
+      shell.appendChild(earth);
+      mapContainer.classList.add("bd-map-box--2d");
+      toggle.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-map-mode]");
+        if (!button) return;
+        selectedMapMode = button.dataset.mapMode;
+        toggle.querySelectorAll("button").forEach((item) => {
+          const active = item === button;
+          item.classList.toggle("is-active", active);
+          item.setAttribute("aria-pressed", String(active));
+        });
+        const isEarth = selectedMapMode === "3d";
+        mapContainer.hidden = isEarth;
+        earth.hidden = !isEarth;
+        if (isEarth) initMapLibre(earth);
+        else if (map) setTimeout(() => map.invalidateSize(), 0);
+      });
+      toolbar.querySelectorAll("[data-camera]").forEach((button) => button.addEventListener("click", () => {
+        if (!map3d) return;
+        const camera = map3d;
+        if (button.dataset.camera === "orbit") {
+          camera.easeTo({ bearing: camera.getBearing() + 360, duration: 4500 });
+        }
+        if (button.dataset.camera === "tilt") {
+          tiltIsTopDown = !tiltIsTopDown;
+          camera.easeTo({ pitch: tiltIsTopDown ? 0 : 62, duration: 900 });
+          button.textContent = tiltIsTopDown ? "Tilt 3D" : "Top-Down";
+        }
+        if (button.dataset.camera === "reset") {
+          tiltIsTopDown = false;
+          button.parentElement.querySelector('[data-camera="tilt"]').textContent = "Top-Down";
+          if (initial3dCamera) camera.easeTo({ ...initial3dCamera, duration: 900 });
+        }
+      }));
+      return earth;
+    }
+
+    const earthContainer = setupMapControls();
+
+    function show3dNotice(container, message = "3D Earth map could not load. Check your connection and try again.") {
+      if (!container) return;
+      const notice = document.createElement("div");
+      notice.className = "bd-map-3d-notice";
+      notice.setAttribute("role", "status");
+      notice.textContent = message;
+      container.replaceChildren(notice);
+    }
+
+    function flyMapLibre(center, zoom = 16.5, pitch = 62, bearing = -24, duration = 1000) {
+      if (!map3d || !center || selectedMapMode !== "3d") return;
+      map3d.flyTo({ center: [Number(center.lng), Number(center.lat)], zoom, pitch, bearing, duration });
+    }
+
+    function getDisplayCoordinates() {
+      const coordinates = [];
+      try {
+        const points = JSON.parse(root.dataset.mapPoints || "[]");
+        const routes = JSON.parse(root.dataset.mapRoutes || "[]");
+        points.forEach((point) => coordinates.push({ lat: Number(point.lat), lng: Number(point.lng) }));
+        routes.forEach((route) => (route.path || []).forEach((point) => coordinates.push({ lat: Number(point.lat), lng: Number(point.lng) })));
+      } catch (_) { return []; }
+      return coordinates.filter((point) => Number.isFinite(point.lat) && Number.isFinite(point.lng) && point.lat >= -90 && point.lat <= 90 && point.lng >= -180 && point.lng <= 180);
+    }
+
+    function getDisplayCamera() {
+      const coordinates = getDisplayCoordinates();
+      if (!coordinates.length) return { center: { lat: BD_DEFAULT_CENTER[0], lng: BD_DEFAULT_CENTER[1], altitude: 0 }, range: 16000 };
+      const lats = coordinates.map((point) => point.lat);
+      const lngs = coordinates.map((point) => point.lng);
+      const center = { lat: (Math.min(...lats) + Math.max(...lats)) / 2, lng: (Math.min(...lngs) + Math.max(...lngs)) / 2, altitude: 0 };
+      const spanMeters = Math.max((Math.max(...lats) - Math.min(...lats)) * 111000, (Math.max(...lngs) - Math.min(...lngs)) * 102000);
+      return { center, range: Math.max(1200, spanMeters * 1.8 + 800) };
+    }
+
+    function getRouteLabel(route) {
+      if (route.label) return String(route.label);
+      const distance = route.distance_label || route.distance;
+      const eta = route.eta_label || route.eta;
+      return [distance, eta].filter(Boolean).join(" · ");
+    }
+
+    function currentPin() {
+      const lat = latInput?.value ? Number(latInput.value) : NaN;
+      const lng = lonInput?.value ? Number(lonInput.value) : NaN;
+      return Number.isFinite(lat) && Number.isFinite(lng) ? { lat, lng } : null;
+    }
+
+    function createMapLibreMarkerElement(kind = "pickup") {
+      const element = document.createElement("div");
+      element.className = `bd-maplibre-pin bd-maplibre-pin--${kind}`;
+      element.setAttribute("role", kind === "pickup" ? "button" : "img");
+      element.setAttribute("aria-label", kind === "pickup" ? "Draggable selected location pin" : `${kind} location`);
+      if (kind === "pickup") {
+        element.tabIndex = 0;
+        element.addEventListener("keydown", (event) => {
+          const deltas = { ArrowUp: [0, 1], ArrowDown: [0, -1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] };
+          const delta = deltas[event.key];
+          if (!delta || !marker3d) return;
+          event.preventDefault();
+          const position = marker3d.getLngLat();
+          const step = event.shiftKey ? 0.001 : 0.0001;
+          setMapPin(position.lat + delta[1] * step, position.lng + delta[0] * step, 16.5, true);
+        });
+      }
+      return element;
+    }
+
+    function syncMapLibreMarker(lat, lng) {
+      if (!map3d || !window.maplibregl || displayMode) return;
+      if (!marker3d) {
+        marker3d = new window.maplibregl.Marker({ element: createMapLibreMarkerElement(), anchor: "bottom", draggable: true })
+          .setLngLat([lng, lat])
+          .addTo(map3d);
+        marker3d.on("dragend", () => {
+          const position = marker3d.getLngLat();
+          setMapPin(position.lat, position.lng, 16.5, true);
+        });
+      } else {
+        marker3d.setLngLat([lng, lat]);
+      }
+    }
+
+    function ensure3dBuildingsLayer() {
+      if (!map3d) return;
+      const style = map3d.getStyle();
+      const layers = style?.layers || [];
+      if (map3d.getLayer("3d-buildings")) {
+        map3d.setLayoutProperty("3d-buildings", "visibility", "visible");
+        return;
+      }
+      const existing = layers.find((layer) => layer.type === "fill-extrusion" && layer["source-layer"] === "building");
+      let layerDefinition;
+      if (existing) {
+        layerDefinition = { ...existing, id: "3d-buildings", layout: { ...(existing.layout || {}), visibility: "visible" } };
+        map3d.removeLayer(existing.id);
+      } else {
+        const sourceId = style?.sources?.openmaptiles
+          ? "openmaptiles"
+          : Object.keys(style?.sources || {}).find((id) => style.sources[id]?.type === "vector");
+        if (!sourceId) return;
+        layerDefinition = {
+          id: "3d-buildings",
+          type: "fill-extrusion",
+          source: sourceId,
+          "source-layer": "building",
+          minzoom: 14,
+          layout: { visibility: "visible" },
+          paint: {
+            "fill-extrusion-color": "#a8b6a6",
+            "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], 0],
+            "fill-extrusion-height": ["coalesce", ["get", "render_height"], 0],
+            "fill-extrusion-opacity": 0.88,
+          },
+        };
+      }
+      const firstSymbol = (map3d.getStyle()?.layers || []).find((layer) => layer.type === "symbol");
+      map3d.addLayer(layerDefinition, firstSymbol?.id);
+    }
+
+    function addDisplayRoutes() {
+      if (!map3d || !displayMode) return;
+      try {
+        JSON.parse(root.dataset.mapRoutes || "[]").forEach((route, index) => {
+          if (!Array.isArray(route.path) || route.path.length < 2) return;
+          const sourceId = `bd-route-${index}`;
+          if (map3d.getSource(sourceId)) return;
+          map3d.addSource(sourceId, {
+            type: "geojson",
+            data: { type: "Feature", geometry: { type: "LineString", coordinates: route.path.map((point) => [Number(point.lng), Number(point.lat)]) } },
+          });
+          map3d.addLayer({ id: `${sourceId}-line`, type: "line", source: sourceId, paint: { "line-color": "#27a65a", "line-width": 4 } });
+        });
+      } catch (_) { /* Invalid optional display data should not stop the map. */ }
+    }
+
+    function initMapLibre(container) {
+      if (!container) return;
+      if (!window.maplibregl?.Map) {
+        show3dNotice(container, "MapLibre GL JS could not load. Check your connection and try again.");
+        return;
+      }
+      if (map3d) {
+        map3d.resize();
+        const pin = currentPin();
+        if (pin) {
+          syncMapLibreMarker(pin.lat, pin.lng);
+          flyMapLibre(pin);
+        }
+        return;
+      }
+      const displayCamera = displayMode ? getDisplayCamera() : null;
+      const pin = currentPin();
+      const center = displayCamera
+        ? [displayCamera.center.lng, displayCamera.center.lat]
+        : pin ? [pin.lng, pin.lat] : [BD_DEFAULT_CENTER[1], BD_DEFAULT_CENTER[0]];
+      const zoom = displayCamera
+        ? Math.max(14, 16.5 - Math.log2(Math.max(1, displayCamera.range / 1200)))
+        : 16.5;
+      try {
+        map3d = new window.maplibregl.Map({
+          container,
+          style: "https://tiles.openfreemap.org/styles/liberty",
+          center,
+          zoom,
+          pitch: displayMode ? 48 : 62,
+          bearing: -24,
+          antialias: true,
+        });
+      } catch (_) {
+        map3d = null;
+        show3dNotice(container);
+        return;
+      }
+      initial3dCamera = { center, zoom, pitch: displayMode ? 48 : 62, bearing: -24 };
+      map3d.addControl(new window.maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
+      map3d.on("style.load", () => {
+        ensure3dBuildingsLayer();
+        addDisplayRoutes();
+      });
+      map3d.on("load", () => {
+        if (!displayMode && pin) syncMapLibreMarker(pin.lat, pin.lng);
+      });
+      map3d.on("error", () => {
+        if (!map3d || map3d.isStyleLoaded()) return;
+        map3d.remove();
+        map3d = null;
+        marker3d = null;
+        show3dNotice(container);
+      });
+      map3d.on("click", (event) => {
+        if (!displayMode && event.lngLat) setMapPin(event.lngLat.lat, event.lngLat.lng, 16.5, true);
+      });
+      if (displayMode) {
+        try {
+          JSON.parse(root.dataset.mapPoints || "[]").forEach((point) => {
+            const element = createMapLibreMarkerElement(point.kind === "campus" ? "campus" : "facility");
+            new window.maplibregl.Marker({ element, anchor: "bottom" })
+              .setLngLat([Number(point.lng), Number(point.lat)])
+              .setPopup(new window.maplibregl.Popup({ offset: 18 }).setText(point.label || "Location"))
+              .addTo(map3d);
+          });
+        } catch (_) { /* Invalid optional display data should not stop the map. */ }
+      }
+    }
 
     function createPinIcon() {
       return window.L.divIcon({
@@ -167,27 +444,47 @@
     }
 
     function setMapPin(lat, lon, zoom = 15, triggerReverse = false) {
-      if (!map || !Number.isFinite(lat) || !Number.isFinite(lon)) return;
-      if (!marker) {
-        marker = window.L.marker([lat, lon], {
-          draggable: true,
-          icon: createPinIcon(),
-        }).addTo(map);
-        marker.on("dragend", () => {
-          const pos = marker.getLatLng();
-          updateCoordinateDisplay(pos.lat, pos.lng);
-          if (mode === "listing") {
-            reverseGeocodePin(pos.lat, pos.lng);
-          }
-        });
-      } else {
-        marker.setLatLng([lat, lon]);
+      if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
+      if (map && window.L) {
+        if (!marker) {
+          marker = window.L.marker([lat, lon], {
+            draggable: true,
+            icon: createPinIcon(),
+          }).addTo(map);
+          marker.on("dragend", () => {
+            const pos = marker.getLatLng();
+            setMapPin(pos.lat, pos.lng, map.getZoom(), true);
+          });
+        } else {
+          marker.setLatLng([lat, lon]);
+        }
+        map.setView([lat, lon], zoom);
       }
-      map.setView([lat, lon], zoom);
+      if (map3d) {
+        syncMapLibreMarker(lat, lon);
+        flyMapLibre({ lat, lng: lon }, 16.5, 62, -24, 900);
+      }
       updateCoordinateDisplay(lat, lon);
       if (triggerReverse && mode === "listing") {
         reverseGeocodePin(lat, lon);
       }
+    }
+
+    function syncAdministrativeSelection(lat, lon, zoom, address, district, upazila) {
+      if (Number.isFinite(lat) && Number.isFinite(lon)) setMapPin(lat, lon, zoom, false);
+      if (mode !== "listing") return;
+      const selectedAddress = address || [upazila, district].filter(Boolean).join(", ");
+      if (selectedAddress && addressInput) addressInput.value = selectedAddress;
+      if (district && cityInput) cityInput.value = district;
+      if (countryInput) countryInput.value = "Bangladesh";
+      summaryState = {
+        address: selectedAddress || summaryState.address,
+        upazila: upazila || "",
+        district: district || summaryState.district,
+        country: "Bangladesh",
+      };
+      renderListingSummary();
+      showError("");
     }
 
     if (mapContainer && window.L) {
@@ -205,6 +502,32 @@
         maxZoom: 19,
         attribution: "&copy; OpenStreetMap contributors",
       }).addTo(map);
+
+      if (displayMode) {
+        try {
+          const displayCoordinates = getDisplayCoordinates();
+          const displayBounds = displayCoordinates.map((point) => [point.lat, point.lng]);
+          JSON.parse(root.dataset.mapPoints || "[]").forEach((point) => {
+            if (Number.isFinite(Number(point.lat)) && Number.isFinite(Number(point.lng))) {
+              window.L.marker([Number(point.lat), Number(point.lng)], { icon: createPinIcon() }).addTo(map).bindTooltip(escapeHtml(point.label || "Location"));
+            }
+          });
+          JSON.parse(root.dataset.mapRoutes || "[]").forEach((route) => {
+            if (Array.isArray(route.path) && route.path.length > 1) {
+              const path = route.path.map((point) => [Number(point.lat), Number(point.lng)]);
+              window.L.polyline(path, { color: "#27a65a", weight: 5, opacity: 0.85 }).addTo(map);
+              const routeLabel = getRouteLabel(route);
+              if (routeLabel) {
+                const midpoint = path[Math.floor(path.length / 2)];
+                const labelIcon = window.L.divIcon({ className: "bd-route-badge-icon", html: `<span class="bd-route-badge">${escapeHtml(routeLabel)}</span>`, iconSize: null });
+                window.L.marker(midpoint, { icon: labelIcon, interactive: false, keyboard: false }).addTo(map);
+              }
+            }
+          });
+          if (displayBounds.length === 1) map.setView(displayBounds[0], 14);
+          else if (displayBounds.length > 1) map.fitBounds(window.L.latLngBounds(displayBounds), { padding: [28, 28], maxZoom: 15 });
+        } catch (_) { /* Malformed optional display data should not break the keyless map. */ }
+      }
 
       if (hasInitialCoords) {
         setMapPin(initialLat, initialLon, 14, false);
@@ -394,8 +717,10 @@
       loadDivisions();
       divSelect.addEventListener("change", () => {
         const selectedOpt = divSelect.options[divSelect.selectedIndex];
-        if (map && selectedOpt && selectedOpt.dataset.lat && selectedOpt.dataset.lon) {
-          map.setView([parseFloat(selectedOpt.dataset.lat), parseFloat(selectedOpt.dataset.lon)], 9);
+        if (selectedOpt && selectedOpt.dataset.lat && selectedOpt.dataset.lon) {
+          const lat = Number(selectedOpt.dataset.lat);
+          const lon = Number(selectedOpt.dataset.lon);
+          syncAdministrativeSelection(lat, lon, 9, divSelect.value, divSelect.value, "");
         }
         loadDistricts(divSelect.value);
       });
@@ -404,8 +729,11 @@
     if (distSelect) {
       distSelect.addEventListener("change", () => {
         const selectedOpt = distSelect.options[distSelect.selectedIndex];
-        if (map && selectedOpt && selectedOpt.dataset.lat && selectedOpt.dataset.lon) {
-          map.setView([parseFloat(selectedOpt.dataset.lat), parseFloat(selectedOpt.dataset.lon)], 11);
+        if (selectedOpt && selectedOpt.dataset.lat && selectedOpt.dataset.lon) {
+          const lat = Number(selectedOpt.dataset.lat);
+          const lon = Number(selectedOpt.dataset.lon);
+          const division = divSelect ? divSelect.value : "";
+          syncAdministrativeSelection(lat, lon, 11, division ? `${distSelect.value}, ${division} Division` : distSelect.value, distSelect.value, "");
         }
         if (mode === "listing" && distSelect.value) {
           const divName = divSelect ? divSelect.value : "";
@@ -429,6 +757,10 @@
 
     if (upazilaSelect) {
       upazilaSelect.addEventListener("change", () => {
+        if (upazilaSelect.value) {
+          const center = map ? map.getCenter() : map3d?.getCenter() || currentPin();
+          if (center) syncAdministrativeSelection(center.lat, center.lng, 15, "", distSelect ? distSelect.value : "", upazilaSelect.value);
+        }
         if (mode === "listing" && upazilaSelect.value) {
           const dist = distSelect ? distSelect.value : "";
           const divName = divSelect ? divSelect.value : "";

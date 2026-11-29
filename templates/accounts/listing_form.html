@@ -3,7 +3,8 @@
 {% block title %}{{ page_title }} · PaperLoop{% endblock %}
 {% block extra_head %}
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-  <link rel="stylesheet" href="{% static 'css/bd-location.css' %}?v=1">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="{% static 'css/bd-location.css' %}?v=4">
 {% endblock %}
 
 {% block topbar_title %}{{ page_title }}{% endblock %}
@@ -70,10 +71,14 @@
                 {{ form.pickup_address }}
                 {{ form.pickup_city }}
                 {{ form.pickup_country }}
+                {{ form.latitude }}
+                {{ form.longitude }}
               </div>
               <div class="bd-loc-panel mb-2"
                    data-bd-location-picker
                    data-mode="listing"
+                   data-lat-id="{{ form.latitude.id_for_label }}"
+                   data-lon-id="{{ form.longitude.id_for_label }}"
                    data-address-id="{{ form.pickup_address.id_for_label }}"
                    data-city-id="{{ form.pickup_city.id_for_label }}"
                    data-country-id="{{ form.pickup_country.id_for_label }}"
@@ -189,5 +194,6 @@
   </div>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
-<script src="{% static 'js/bd-location-picker.js' %}?v=1" defer></script>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
+<script src="{% static 'js/bd-location-picker.js' %}?v=4" defer></script>
 {% endblock %}

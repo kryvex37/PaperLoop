@@ -1,0 +1,135 @@
+/* Scoped constellation layout for the landing page ecosystem section. */
+.landing-ecosystem .ecosystem-board[data-ecosystem-board] {
+  position: relative;
+  isolation: isolate;
+  min-height: 660px;
+  overflow: hidden;
+  --ecosystem-accent: #07865b;
+  --ecosystem-ray: color-mix(in srgb, var(--ecosystem-accent) 48%, transparent);
+}
+
+.landing-ecosystem .ecosystem-center-node[data-ecosystem-center] {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: ecosystem-breathe 4s ease-in-out infinite;
+}
+
+.landing-ecosystem .ecosystem-ring-a,
+.landing-ecosystem .ecosystem-ring-b {
+  animation: spinOrbit 72s linear infinite;
+}
+
+.landing-ecosystem .ecosystem-ring-b { animation-direction: reverse; animation-duration: 96s; }
+
+.landing-ecosystem .ecosystem-connectors[data-ecosystem-connectors] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  z-index: 1;
+  pointer-events: none;
+  color: var(--ecosystem-ray);
+}
+
+.landing-ecosystem .ecosystem-connectors .ecosystem-ray {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-dasharray: 5 7;
+  vector-effect: non-scaling-stroke;
+  animation: ecosystem-dash 24s linear infinite;
+}
+
+.landing-ecosystem .ecosystem-ray-anchor { fill: var(--ecosystem-accent); }
+.landing-ecosystem .ecosystem-ray-pulse { fill: #43e6a0; filter: drop-shadow(0 0 4px #43e6a0); }
+
+.landing-ecosystem .star-slot {
+  position: absolute;
+  z-index: 5;
+  width: min(27%, 245px);
+}
+
+.landing-ecosystem .star-slot-1 { top: 3%; left: 50%; transform: translateX(-50%); }
+.landing-ecosystem .star-slot-2 { top: 29%; right: 3%; }
+.landing-ecosystem .star-slot-3 { right: 12%; bottom: 5%; }
+.landing-ecosystem .star-slot-4 { bottom: 5%; left: 12%; }
+.landing-ecosystem .star-slot-5 { top: 29%; left: 3%; }
+
+.landing-ecosystem .star-slot > .star-card {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  z-index: 5;
+  transform: perspective(900px) rotateX(var(--ecosystem-tilt-x, 0deg)) rotateY(var(--ecosystem-tilt-y, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 260ms ease, box-shadow 260ms ease, outline-color 260ms ease;
+  will-change: transform;
+}
+
+.landing-ecosystem .star-slot > .star-card:hover,
+.landing-ecosystem .star-slot > .star-card[data-step-active] {
+  transform: perspective(900px) translateY(-7px) rotateX(var(--ecosystem-tilt-x, 0deg)) rotateY(var(--ecosystem-tilt-y, 0deg));
+  box-shadow: 0 18px 42px color-mix(in srgb, var(--ecosystem-accent) 21%, transparent);
+}
+
+.landing-ecosystem .star-slot > .star-card[data-step-active] {
+  outline: 2px solid color-mix(in srgb, var(--ecosystem-accent) 58%, transparent);
+  outline-offset: 3px;
+}
+
+.landing-ecosystem .star-card > * { transform: translateZ(12px); }
+
+@keyframes spinOrbit { to { transform: rotate(360deg); } }
+@keyframes ecosystem-breathe {
+  0%, 100% { filter: drop-shadow(0 0 9px color-mix(in srgb, var(--ecosystem-accent) 18%, transparent)); }
+  50% { filter: drop-shadow(0 0 25px color-mix(in srgb, var(--ecosystem-accent) 42%, transparent)); }
+}
+@keyframes ecosystem-dash { to { stroke-dashoffset: -96; } }
+
+html[data-theme="forest"] .landing-ecosystem .ecosystem-board[data-ecosystem-board],
+body[data-theme="forest"] .landing-ecosystem .ecosystem-board[data-ecosystem-board] {
+  --ecosystem-accent: #5fce91;
+}
+html[data-theme="dark"] .landing-ecosystem .ecosystem-board[data-ecosystem-board],
+body[data-theme="dark"] .landing-ecosystem .ecosystem-board[data-ecosystem-board] {
+  --ecosystem-accent: #54d59a;
+  --ecosystem-ray: color-mix(in srgb, var(--ecosystem-accent) 60%, transparent);
+}
+
+@media (max-width: 991.98px) {
+  .landing-ecosystem .ecosystem-board[data-ecosystem-board] {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    padding: 34px 14px;
+  }
+  .landing-ecosystem .ecosystem-ring { display: none; }
+  .landing-ecosystem .ecosystem-center-node[data-ecosystem-center] {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    margin: 0 0 8px;
+  }
+  .landing-ecosystem .star-slot {
+    position: relative;
+    inset: auto;
+    transform: none;
+    width: min(100%, 420px);
+  }
+  .landing-ecosystem .star-slot > .star-card { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-ecosystem .ecosystem-center-node,
+  .landing-ecosystem .ecosystem-ring-a,
+  .landing-ecosystem .ecosystem-ring-b,
+  .landing-ecosystem .ecosystem-connectors .ecosystem-ray { animation: none; }
+  .landing-ecosystem .star-slot > .star-card { transition: none; }
+}
