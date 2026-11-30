@@ -1,4 +1,5 @@
 from decimal import Decimal
+import json
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
@@ -129,20 +130,34 @@ def bulk_aggregation_dashboard(request):
     return render(request, "accounts/bulk_aggregation.html", {"opportunities": opportunities})
 
 
+def _sync_institution_location(institution, form):
+    """Keep the established institution location profile aligned with the listing pin."""
+    location = form.cleaned_data
+    institution.latitude = location["latitude"]
+    institution.longitude = location["longitude"]
+    institution.address = location["pickup_address"]
+    institution.city = location["pickup_city"]
+    institution.country = location["pickup_country"]
+    institution.save(update_fields=("latitude", "longitude", "address", "city", "country", "updated_at"))
+
+
 @role_required(UserRole.EDUCATIONAL_INSTITUTION)
 @require_http_methods(["GET", "POST"])
 def create_listing(request):
     institution = get_object_or_404(EducationalInstitution, user=request.user)
-    form = PaperListingForm(request.POST or None, request.FILES or None)
+    initial_location = {"latitude": institution.latitude, "longitude": institution.longitude}
+    form = PaperListingForm(request.POST or None, request.FILES or None, initial=initial_location)
     if request.method == "POST" and form.is_valid():
-        listing = form.save(commit=False)
-        listing.institution = institution
-        listing.status = (
-            PaperListing.Status.DRAFT
-            if request.POST.get("listing_action") == "draft"
-            else PaperListing.Status.AVAILABLE
-        )
-        listing.save()
+        with transaction.atomic():
+            listing = form.save(commit=False)
+            listing.institution = institution
+            listing.status = (
+                PaperListing.Status.DRAFT
+                if request.POST.get("listing_action") == "draft"
+                else PaperListing.Status.AVAILABLE
+            )
+            listing.save()
+            _sync_institution_location(institution, form)
         if listing.status == PaperListing.Status.DRAFT:
             messages.success(request, "Your paper listing has been saved as a draft.")
         else:
@@ -166,7 +181,8 @@ def edit_listing(request, listing_id):
         ):
             messages.error(request, "This listing cannot be edited after a non-cancelled collection request exists.")
             return redirect("accounts:institution_dashboard")
-    form = PaperListingForm(request.POST or None, request.FILES or None, instance=listing)
+    initial_location = {"latitude": institution.latitude, "longitude": institution.longitude}
+    form = PaperListingForm(request.POST or None, request.FILES or None, instance=listing, initial=initial_location)
     if request.method == "POST":
         with transaction.atomic():
             listing = get_object_or_404(
@@ -184,7 +200,7 @@ def edit_listing(request, listing_id):
                 messages.error(request, "This listing cannot be edited after a non-cancelled collection request exists.")
                 return redirect("accounts:institution_dashboard")
 
-            form = PaperListingForm(request.POST, request.FILES, instance=listing)
+            form = PaperListingForm(request.POST, request.FILES, instance=listing, initial=initial_location)
             if form.is_valid():
                 listing = form.save(commit=False)
                 action = request.POST.get("listing_action")
@@ -193,6 +209,7 @@ def edit_listing(request, listing_id):
                 elif action == "publish":
                     listing.status = PaperListing.Status.AVAILABLE
                 listing.save()
+                _sync_institution_location(institution, form)
                 messages.success(request, "Your paper listing has been updated.")
                 return redirect("accounts:institution_dashboard")
     return render(
@@ -310,6 +327,31 @@ def listing_recommendations(request, listing_id):
         messages.error(request, "Recommendations are only available for listings currently open for collection.")
         return redirect("accounts:institution_dashboard")
     recommendations = get_recommended_partners(listing)
+    campus = listing.institution
+    map_points = []
+    if campus.latitude is not None and campus.longitude is not None:
+        map_points.append({"lat": campus.latitude, "lng": campus.longitude, "label": listing.institution.user.organization_name, "kind": "campus"})
+    for item in recommendations:
+        partner = item["partner"]
+        if partner.latitude is not None and partner.longitude is not None:
+            map_points.append({"lat": partner.latitude, "lng": partner.longitude, "label": partner.user.organization_name, "kind": "recycler"})
+    map_routes = []
+    if campus.latitude is not None and campus.longitude is not None:
+        from math import asin, cos, radians, sin, sqrt
+        for item in recommendations:
+            partner = item["partner"]
+            if partner.latitude is None or partner.longitude is None:
+                continue
+            lat1, lat2 = radians(campus.latitude), radians(partner.latitude)
+            dlat = lat2 - lat1
+            dlng = radians(partner.longitude - campus.longitude)
+            haversine = sin(dlat / 2) ** 2 + cos(lat1) * cos(lat2) * sin(dlng / 2) ** 2
+            direct_km = 6371.0088 * 2 * asin(sqrt(min(1, haversine)))
+            map_routes.append({
+                "path": [{"lat": campus.latitude, "lng": campus.longitude},
+                         {"lat": partner.latitude, "lng": partner.longitude}],
+                "label": f"{direct_km:.1f} km direct · Road ETA unavailable",
+            })
     ranking_method = (
         "pytorch" if recommendations and all(item.get("ai_relevance") is not None for item in recommendations)
         else "rules"
@@ -321,6 +363,8 @@ def listing_recommendations(request, listing_id):
             "listing": listing,
             "recommendations": recommendations,
             "ranking_method": ranking_method,
+            "map_points_json": json.dumps(map_points),
+            "map_routes_json": json.dumps(map_routes),
         },
     )
 
@@ -356,10 +400,17 @@ def partner_directory(request):
                 p for p in partners
                 if p.available_capacity_kg is None or p.available_capacity_kg >= filters["quantity_kg"]
             ]
+    map_points = [
+        {"lat": partner.latitude, "lng": partner.longitude,
+         "label": partner.user.organization_name, "kind": "recycler"}
+        for partner in partners
+        if partner.latitude is not None and partner.longitude is not None
+    ]
     return render(request, "accounts/partner_directory.html", {
         "form": form,
         "partners": partners,
         "paper_category_choices": PaperListing.PaperCategory.choices,
+        "map_points_json": json.dumps(map_points),
     })
 
 
@@ -456,12 +507,41 @@ def collection_detail(request, collection_id):
     if not (is_owner_institution or is_assigned_partner or request.user.is_superuser):
         return render(request, "403.html", status=403)
 
+    listing = collection.listing
+    campus = listing.institution
+    partner = collection.partner
+    points = []
+    routes = []
+    campus_point = None
+    partner_point = None
+    if campus.latitude is not None and campus.longitude is not None:
+        campus_point = {"lat": campus.latitude, "lng": campus.longitude,
+                        "label": campus.user.organization_name, "kind": "campus"}
+        points.append(campus_point)
+    if partner.latitude is not None and partner.longitude is not None:
+        partner_point = {"lat": partner.latitude, "lng": partner.longitude,
+                         "label": partner.user.organization_name, "kind": "recycler"}
+        points.append(partner_point)
+    if campus_point and partner_point:
+        from math import asin, cos, radians, sin, sqrt
+        lat1, lat2 = radians(campus_point["lat"]), radians(partner_point["lat"])
+        dlat = lat2 - lat1
+        dlng = radians(partner_point["lng"] - campus_point["lng"])
+        haversine = sin(dlat / 2) ** 2 + cos(lat1) * cos(lat2) * sin(dlng / 2) ** 2
+        direct_km = 6371.0088 * 2 * asin(sqrt(min(1, haversine)))
+        routes.append({
+            "path": [{"lat": campus_point["lat"], "lng": campus_point["lng"]},
+                     {"lat": partner_point["lat"], "lng": partner_point["lng"]}],
+            "label": f"{direct_km:.1f} km direct · Road ETA unavailable",
+        })
     return render(
         request,
         "accounts/collection_detail.html",
         {
             "collection": collection,
-            "listing": collection.listing,
+            "listing": listing,
+            "map_points_json": json.dumps(points),
+            "map_routes_json": json.dumps(routes),
             "is_owner_institution": is_owner_institution,
             "is_assigned_partner": is_assigned_partner,
             "accept_form": CollectionAcceptForm(),

@@ -1,3 +1,5 @@
+from math import isfinite
+
 from django import forms
 from django.core.exceptions import ValidationError
 
@@ -5,6 +7,10 @@ from .models import PaperListing
 
 
 class PaperListingForm(forms.ModelForm):
+    # Non-model inputs use the shared location picker and sync to the institution profile.
+    latitude = forms.FloatField(required=True, min_value=-90, max_value=90, widget=forms.HiddenInput())
+    longitude = forms.FloatField(required=True, min_value=-180, max_value=180, widget=forms.HiddenInput())
+
     class Meta:
         model = PaperListing
         fields = (
@@ -75,9 +81,22 @@ class PaperListingForm(forms.ModelForm):
         pickup_address = (cleaned_data.get("pickup_address") or "").strip()
         pickup_city = (cleaned_data.get("pickup_city") or "").strip()
         pickup_country = (cleaned_data.get("pickup_country") or "").strip() or "Bangladesh"
+        latitude = cleaned_data.get("latitude")
+        longitude = cleaned_data.get("longitude")
+        if (latitude is None) != (longitude is None):
+            self.add_error("latitude", "Choose one map pin so both coordinates are set.")
+            self.add_error("longitude", "Choose one map pin so both coordinates are set.")
+        for name, value in (("latitude", latitude), ("longitude", longitude)):
+            if value is not None and not isfinite(value):
+                self.add_error(name, "Enter a finite coordinate from the selected map pin.")
+        cleaned_data["pickup_address"] = pickup_address
+        cleaned_data["pickup_city"] = pickup_city
         cleaned_data["pickup_country"] = pickup_country
+        if pickup_country.casefold() != "bangladesh":
+            self.add_error("pickup_country", "Choose a location in Bangladesh.")
         if not pickup_address or not pickup_city:
-            raise ValidationError(
-                "Please select a campus or street location using the Bangladesh Location Finder (search, Division → District → Upazila, or map pin)."
-            )
+            if not pickup_address:
+                self.add_error("pickup_address", "Please select a campus or street location using the Bangladesh Location Finder.")
+            if not pickup_city:
+                self.add_error("pickup_city", "Select a city or district in Bangladesh.")
         return cleaned_data
