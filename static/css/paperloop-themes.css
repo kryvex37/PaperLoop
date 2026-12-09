@@ -112,18 +112,18 @@
 
 html[data-theme="dark"] {
   color-scheme: dark;
-  --bg-canvas: #0C120E;
-  --bg-surface: #131C17;
-  --bg-surface-elevated: #1A2620;
+  --bg-canvas: #0B0F14;
+  --bg-surface: #131A22;
+  --bg-surface-elevated: #1C242E;
   --border-subtle: rgba(255, 255, 255, 0.14);
   --text-primary: #F3F4F6;
-  --text-secondary: #A3B3AC;
+  --text-secondary: #9CA3AF;
   --accent-primary: #22C55E;
 
   --color-page-bg: var(--bg-canvas);
   --color-section-bg: var(--bg-surface-elevated);
   --color-card-bg: var(--bg-surface);
-  --color-card-hover: #22322A;
+  --color-card-hover: #242E3A;
   --color-navbar-bg: var(--bg-surface);
   --color-sidebar-bg: var(--bg-surface);
   --color-input-bg: var(--bg-surface-elevated);
@@ -139,7 +139,7 @@ html[data-theme="dark"] {
   --color-primary: var(--accent-primary);
   --color-primary-hover: #4ADE80;
   --color-primary-active: #86EFAC;
-  --color-button-text: #0C120E;
+  --color-button-text: #0B0F14;
   --color-shadow: rgb(0 0 0 / .45);
   --color-focus-ring: rgb(34 197 94 / .42);
   --color-status-success: #22C55E;
@@ -157,7 +157,7 @@ html[data-theme="dark"] {
   --pl-text: var(--text-primary);
   --pl-text-muted: var(--text-secondary);
   --pl-accent: var(--accent-primary);
-  --pl-accent-strong: #16422F;
+  --pl-accent-strong: #1C242E;
   --pl-border: var(--border-subtle);
   --pl-nav: var(--bg-surface);
   --pl-sidebar: var(--bg-surface);
@@ -173,7 +173,7 @@ html[data-theme="dark"] {
   --pl-chart-2: #4ADE80;
   --pl-chart-3: #86EFAC;
   --pl-chart-grid: var(--border-subtle);
-  --pl-footer-bg: #090E0B;
+  --pl-footer-bg: #080B0F;
   --pl-footer-text: var(--text-primary);
   --paperloop-background: var(--bg-canvas);
   --paperloop-white: var(--bg-surface);
@@ -257,18 +257,18 @@ html[data-theme="forest"] {
 @media (prefers-color-scheme: dark) {
   html[data-theme="system"] {
     color-scheme: dark;
-    --bg-canvas: #0C120E;
-    --bg-surface: #131C17;
-    --bg-surface-elevated: #1A2620;
+    --bg-canvas: #0B0F14;
+    --bg-surface: #131A22;
+    --bg-surface-elevated: #1C242E;
     --border-subtle: rgba(255, 255, 255, 0.14);
     --text-primary: #F3F4F6;
-    --text-secondary: #A3B3AC;
+    --text-secondary: #9CA3AF;
     --accent-primary: #22C55E;
 
     --color-page-bg: var(--bg-canvas);
     --color-section-bg: var(--bg-surface-elevated);
     --color-card-bg: var(--bg-surface);
-    --color-card-hover: #22322A;
+    --color-card-hover: #242E3A;
     --color-navbar-bg: var(--bg-surface);
     --color-sidebar-bg: var(--bg-surface);
     --color-input-bg: var(--bg-surface-elevated);
@@ -281,7 +281,7 @@ html[data-theme="forest"] {
     --color-border: var(--border-subtle);
     --color-primary: var(--accent-primary);
     --color-primary-hover: #4ADE80;
-    --color-button-text: #0C120E;
+    --color-button-text: #0B0F14;
     --color-shadow: rgb(0 0 0 / .45);
     --color-focus-ring: rgb(34 197 94 / .42);
     --pl-bg: var(--bg-canvas);
@@ -416,7 +416,7 @@ html[data-theme="light"] .landing-page .site-footer { color: var(--pl-footer-tex
 html[data-theme="light"] .site-footer :is(p,a,.footer-column,.footer-column-title,.footer-bottom,.footer-brand) { color: var(--pl-footer-text); }
 html[data-theme="light"] .site-footer a:hover { color: #FFFFFF; }
 html[data-theme="light"] :is(.institution-sidebar-panel,.recycler-sidebar-panel,.dashboard-sidebar,#nav-sidebar) { background-color: var(--pl-sidebar); border-color: var(--pl-border); }
-html[data-theme="light"] :is(.card,.card-saas,.pl-card,.stat-card,.info-card,.feature-card,.recycler-kpi-card,.recycler-section-card,.recycler-profile-card,.recycler-form-card,.recycler-listing-card,.recommendation-card,.recycler-discovery-card,.collection-progress-card,.quantity-comparison-card,.story-card,.about-card,.signin-card,.modal-content,.accordion-item,.dropdown-menu,.paperloop-admin-register-card,.module,#changelist-filter,.inline-group,.submit-row) {
+html[data-theme="light"] :is(.card,.card-saas,.pl-card,.stat-card,.info-card,.feature-card,.recycler-kpi-card,.recycler-section-card,.recycler-profile-card,.recycler-form-card,.recycler-listing-card,.recommendation-card,.recycler-discovery-card,.collection-progress-card,.quantity-comparison-card,.story-card,.about-card,.modal-content,.accordion-item,.dropdown-menu,.paperloop-admin-register-card,.module,#changelist-filter,.inline-group,.submit-row) {
   color: var(--pl-text) !important;
   background: var(--pl-surface) !important;
   border-color: var(--pl-border) !important;
@@ -632,7 +632,6 @@ html[data-theme] body:is(.landing-page,.about-page) .site-header .link-button {
   color: var(--color-link) !important;
 }
 html[data-theme] body:is(.landing-page,.about-page) .site-header nav a:not(.nav-cta):hover,
-html[data-theme] body:is(.landing-page,.about-page) .site-header nav a[aria-current="page"]:not(.nav-cta),
 html[data-theme] body:is(.landing-page,.about-page) .site-header .link-button:hover {
   color: var(--color-link-hover) !important;
 }
@@ -1008,24 +1007,51 @@ html[data-theme] body.landing-page .site-header nav[data-section-active] a[aria-
 html[data-theme] body.landing-page .site-header nav a.is-section-current::after { transform: scaleX(0); }
 html[data-theme] body.landing-page .site-header nav a.is-section-current:hover::after { transform: scaleX(1); }
 
-/* Sign-in surfaces follow the active theme; the form itself stays unboxed. */
-html[data-theme] body.signin-body .signin-page {
-  border-color: var(--pl-border);
-  background: var(--pl-bg);
+/* Sign-in & Register surfaces follow the active theme; zero white outer rim in dark modes,
+   and in Light mode the white surface lives strictly on the right-side form panel. */
+html[data-theme] body.signin-body .page-shell {
+  background: transparent !important;
 }
-html[data-theme] body.signin-body .signin-main {
-  background: linear-gradient(145deg, var(--pl-bg), var(--pl-surface-soft));
-}
-html[data-theme] body.signin-body .signin-main::before {
-  background: radial-gradient(ellipse at 25% 38%, color-mix(in srgb, var(--pl-accent) 10%, transparent), transparent 34%),
-              radial-gradient(ellipse at 79% 72%, color-mix(in srgb, var(--pl-accent) 8%, transparent), transparent 32%);
-}
-html[data-theme] body.signin-body .signin-card {
-  background-color: transparent !important;
+/* Auth pages use the active canvas for the full viewport behind the card. */
+html[data-theme] body.signin-body {
+  background: var(--color-page-bg) !important;
   background-image: none !important;
 }
-html[data-theme] body.signin-body .signin-main > .signin-card {
+html[data-theme] body.signin-body::before,
+html[data-theme] body.signin-body::after {
+  display: none !important;
+  content: none !important;
+  background: none !important;
+  background-image: none !important;
+}
+html[data-theme] body.signin-body > main.page-shell {
   background: transparent !important;
+  background-image: none !important;
+}
+html[data-theme] body.signin-body .signin-page,
+html[data-theme] body.signin-body .register-page {
+  border: 0 !important;
+  background: var(--color-page-bg) !important;
+  background-image: none !important;
+}
+html[data-theme] body.signin-body .signin-main,
+html[data-theme] body.signin-body .register-main {
+  background: var(--pl-surface) !important;
+}
+html[data-theme] body.signin-body .signin-main::before,
+html[data-theme] body.signin-body .signin-main::after {
+  display: none !important;
+  content: none !important;
+}
+html[data-theme] body.signin-body .signin-card,
+html[data-theme] body.signin-body .register-card,
+html[data-theme] body.signin-body .signin-main > .signin-card,
+html[data-theme] body.signin-body .register-main > .register-card {
+  background-color: transparent !important;
+  background-image: none !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
 }
 html[data-theme] body.signin-body .signin-card h2,
 html[data-theme] body.signin-body .signin-field label { color: var(--color-heading) !important; }
@@ -1038,6 +1064,14 @@ html[data-theme] body.signin-body .signin-field .form-control {
   color: var(--pl-text);
   border-color: var(--pl-border);
   background: var(--pl-input);
+}
+html[data-theme] body.signin-body .signin-field .form-control:-webkit-autofill,
+html[data-theme] body.signin-body .signin-field .form-control:-webkit-autofill:hover,
+html[data-theme] body.signin-body .signin-field .form-control:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px var(--pl-input) inset !important;
+  -webkit-text-fill-color: var(--pl-text) !important;
+  caret-color: var(--pl-text);
+  transition: background-color 5000s ease-in-out 0s;
 }
 html[data-theme] body.signin-body .signin-field .form-control::placeholder { color: var(--pl-text-muted); opacity: .82; }
 html[data-theme] body.signin-body .signin-field .form-control:focus {
@@ -1077,23 +1111,173 @@ html[data-theme] body.signin-body .signin-assurance svg { color: var(--pl-accent
 html[data-theme] body.signin-body .signin-main { color: var(--pl-text); }
 
 @media (max-width: 760px) {
-  html[data-theme] body.signin-body .signin-main {
-    border-color: var(--pl-border);
-    background: linear-gradient(145deg, var(--pl-bg), var(--pl-surface-soft));
+  html[data-theme] body.signin-body .signin-page,
+  html[data-theme] body.signin-body .register-page {
+    border: 0 !important;
+    background: var(--color-page-bg) !important;
+    background-image: none !important;
+  }
+  html[data-theme] body.signin-body .signin-main,
+  html[data-theme] body.signin-body .register-main {
+    border-color: transparent !important;
+    background: var(--pl-surface) !important;
+  }
+  html[data-theme] body.signin-body .signin-card,
+  html[data-theme] body.signin-body .register-card {
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
   }
 }
 @media (max-width: 420px) {
   html[data-theme] body.signin-body .signin-forgot-link { font-size: .72rem; }
 }
 
-/* The sign-in form sits directly on the page background, without a pale panel. */
-html[data-theme] body.signin-body .signin-main {
-  background: transparent !important;
+/* Register steps pill */
+html[data-theme] body.signin-body .register-steps-pill {
+  background-color: var(--pl-surface-soft) !important;
+  border-color: var(--pl-border) !important;
 }
-html[data-theme] body.signin-body .signin-main::before,
-html[data-theme] body.signin-body .signin-main::after {
-  display: none !important;
-  content: none !important;
+html[data-theme] body.signin-body .register-steps-pill .step-divider {
+  height: 2px;
+  background-color: var(--pl-border);
+}
+html[data-theme] body.signin-body .register-steps-pill .register-step-label {
+  color: var(--pl-text) !important;
+}
+html[data-theme] body.signin-body .register-steps-pill .register-step-label-muted {
+  color: var(--pl-text-muted) !important;
+}
+
+/* Left showcase panel & footer theme coverage on Sign In & Sign Up */
+html[data-theme="dark"] body.signin-body .signin-story {
+  background: radial-gradient(ellipse at 70% 58%, rgba(34, 197, 94, .14), transparent 42%),
+              linear-gradient(145deg, #131A22 0%, #0F141B 62%, #0B0F14 100%) !important;
+  color: var(--pl-text) !important;
+}
+html[data-theme="dark"] body.signin-body .orbit-card {
+  background: rgba(19, 26, 34, .88) !important;
+  border-color: var(--pl-border) !important;
+  color: var(--pl-text) !important;
+}
+html[data-theme="dark"] body.signin-body .orbit-card small { color: var(--pl-text-muted) !important; }
+html[data-theme="dark"] body.signin-body .orbit-card:hover { background: rgba(28, 36, 46, .96) !important; }
+
+html[data-theme="forest"] body.signin-body .signin-story {
+  background: radial-gradient(ellipse at 70% 58%, rgba(51, 150, 104, .36), transparent 38%),
+              linear-gradient(145deg, #123E30 0%, #0D3026 62%, #09271F 100%) !important;
+  color: var(--pl-footer-text) !important;
+}
+
+html[data-theme="light"] body.signin-body .signin-story {
+  background: radial-gradient(ellipse at 70% 58%, rgba(21, 128, 61, .12), transparent 44%),
+              linear-gradient(145deg, #EEF5F0 0%, #E3EEE7 62%, #D8E8DE 100%) !important;
+  color: var(--pl-text) !important;
+  border-right: 1px solid var(--pl-border);
+}
+html[data-theme="light"] body.signin-body .signin-story::before,
+html[data-theme="light"] body.signin-body .signin-story::after {
+  border-color: rgba(21, 128, 61, .14) !important;
+}
+html[data-theme="light"] body.signin-body .signin-story :is(.auth-story-brand, .story-heading h1, .auth-story-footer) {
+  color: var(--pl-text) !important;
+}
+html[data-theme="light"] body.signin-body .signin-story .story-heading p {
+  color: var(--pl-text-muted) !important;
+}
+html[data-theme="light"] body.signin-body .signin-story .story-kicker {
+  color: var(--pl-accent) !important;
+}
+html[data-theme="light"] body.signin-body .signin-story .motion-toggle {
+  color: var(--pl-text) !important;
+  background: rgba(255, 255, 255, .82) !important;
+  border-color: var(--pl-border) !important;
+}
+html[data-theme="light"] body.signin-body .signin-story .loop-ring {
+  border-color: rgba(21, 128, 61, .2) !important;
+}
+html[data-theme="light"] body.signin-body .signin-story .loop-center {
+  color: var(--pl-accent) !important;
+  background: rgba(255, 255, 255, .88) !important;
+  border-color: var(--pl-border) !important;
+}
+html[data-theme="light"] body.signin-body .signin-story .paper-sheet {
+  background: rgba(255, 255, 255, .85) !important;
+  border-color: var(--pl-border) !important;
+}
+html[data-theme="light"] body.signin-body .orbit-card {
+  background: rgba(255, 255, 255, .9) !important;
+  border-color: var(--pl-border) !important;
+  color: var(--pl-text) !important;
+  box-shadow: 0 12px 28px var(--color-shadow) !important;
+}
+html[data-theme="light"] body.signin-body .orbit-card strong { color: var(--pl-text) !important; }
+html[data-theme="light"] body.signin-body .orbit-card small { color: var(--pl-text-muted) !important; }
+html[data-theme="light"] body.signin-body .orbit-card:hover { background: #FFFFFF !important; }
+html[data-theme="light"] body.signin-body .site-footer {
+  background: var(--pl-surface-soft) !important;
+  color: var(--pl-text) !important;
+  border-top: 1px solid var(--pl-border);
+}
+html[data-theme="light"] body.signin-body .site-footer :is(p, a, .footer-column, .footer-column-title, .footer-bottom, .footer-brand) {
+  color: var(--pl-text) !important;
+}
+html[data-theme="light"] body.signin-body .site-footer p,
+html[data-theme="light"] body.signin-body .site-footer .footer-bottom {
+  color: var(--pl-text-muted) !important;
+}
+
+@media (prefers-color-scheme: light) {
+  html[data-theme="system"] body.signin-body .signin-story {
+    background: radial-gradient(ellipse at 70% 58%, rgba(21, 128, 61, .12), transparent 44%),
+                linear-gradient(145deg, #EEF5F0 0%, #E3EEE7 62%, #D8E8DE 100%) !important;
+    color: var(--pl-text) !important;
+    border-right: 1px solid var(--pl-border);
+  }
+  html[data-theme="system"] body.signin-body .signin-story :is(.auth-story-brand, .story-heading h1, .auth-story-footer) {
+    color: var(--pl-text) !important;
+  }
+  html[data-theme="system"] body.signin-body .signin-story .story-heading p {
+    color: var(--pl-text-muted) !important;
+  }
+  html[data-theme="system"] body.signin-body .signin-story .story-kicker {
+    color: var(--pl-accent) !important;
+  }
+  html[data-theme="system"] body.signin-body .signin-story .motion-toggle {
+    color: var(--pl-text) !important;
+    background: rgba(255, 255, 255, .82) !important;
+    border-color: var(--pl-border) !important;
+  }
+  html[data-theme="system"] body.signin-body .orbit-card {
+    background: rgba(255, 255, 255, .9) !important;
+    border-color: var(--pl-border) !important;
+    color: var(--pl-text) !important;
+  }
+  html[data-theme="system"] body.signin-body .orbit-card strong { color: var(--pl-text) !important; }
+  html[data-theme="system"] body.signin-body .orbit-card small { color: var(--pl-text-muted) !important; }
+  html[data-theme="system"] body.signin-body .site-footer {
+    background: var(--pl-surface-soft) !important;
+    color: var(--pl-text) !important;
+    border-top: 1px solid var(--pl-border);
+  }
+  html[data-theme="system"] body.signin-body .site-footer :is(p, a, .footer-column, .footer-column-title, .footer-bottom, .footer-brand) {
+    color: var(--pl-text) !important;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-theme="system"] body.signin-body .signin-story {
+    background: radial-gradient(ellipse at 70% 58%, rgba(34, 197, 94, .14), transparent 42%),
+                linear-gradient(145deg, #131A22 0%, #0F141B 62%, #0B0F14 100%) !important;
+    color: var(--pl-text) !important;
+  }
+  html[data-theme="system"] body.signin-body .orbit-card {
+    background: rgba(19, 26, 34, .88) !important;
+    border-color: var(--pl-border) !important;
+    color: var(--pl-text) !important;
+  }
+  html[data-theme="system"] body.signin-body .orbit-card small { color: var(--pl-text-muted) !important; }
 }
 /* ==========================================================================
    SHARED SHELL & WORKSPACE HIGH-CONTRAST TOKENS
