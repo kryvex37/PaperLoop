@@ -499,4 +499,90 @@
       return () => window.gsap.killTweensOf(movingShapes);
     });
   }
+
+  const ecosystemBoard = document.querySelector(".ecosystem-board");
+  const ecosystemHub = ecosystemBoard?.querySelector(".ecosystem-center-node");
+  const ecosystemSvg = ecosystemBoard?.querySelector(".ecosystem-connectors");
+  const ecosystemNodes = ecosystemBoard ? Array.from(ecosystemBoard.querySelectorAll(".ecosystem-node")) : [];
+  if (ecosystemBoard && ecosystemHub && ecosystemSvg && ecosystemNodes.length) {
+    const svgNs = "http://www.w3.org/2000/svg";
+    let connectorFrame = 0;
+
+    const renderEcosystemConnectors = () => {
+      connectorFrame = 0;
+      const boardRect = ecosystemBoard.getBoundingClientRect();
+      if (!boardRect.width || !boardRect.height || window.getComputedStyle(ecosystemSvg).display === "none") {
+        ecosystemSvg.replaceChildren();
+        return;
+      }
+
+      const hubRect = ecosystemHub.getBoundingClientRect();
+      const hubX = hubRect.left - boardRect.left + hubRect.width / 2;
+      const hubY = hubRect.top - boardRect.top + hubRect.height / 2;
+      ecosystemSvg.setAttribute("viewBox", `0 0 ${boardRect.width} ${boardRect.height}`);
+
+      const allowMotion = !reduceMotion.matches;
+      const fragment = document.createDocumentFragment();
+
+      ecosystemNodes.forEach((node, index) => {
+        const nodeRect = node.getBoundingClientRect();
+        const nodeX = nodeRect.left - boardRect.left + nodeRect.width / 2;
+        const nodeY = nodeRect.top - boardRect.top + nodeRect.height / 2;
+
+        const group = document.createElementNS(svgNs, "g");
+        group.setAttribute("class", "ecosystem-connector-group");
+        group.dataset.nodeIndex = String(index);
+
+        const line = document.createElementNS(svgNs, "line");
+        line.setAttribute("class", "ecosystem-connector-line");
+        line.setAttribute("x1", nodeX.toFixed(1));
+        line.setAttribute("y1", nodeY.toFixed(1));
+        line.setAttribute("x2", hubX.toFixed(1));
+        line.setAttribute("y2", hubY.toFixed(1));
+        group.appendChild(line);
+
+        if (allowMotion) {
+          const dot = document.createElementNS(svgNs, "circle");
+          dot.setAttribute("class", "ecosystem-pulse-dot");
+          dot.setAttribute("r", "3.5");
+          const motion = document.createElementNS(svgNs, "animateMotion");
+          motion.setAttribute("dur", "3.2s");
+          motion.setAttribute("begin", `${(index * 0.55).toFixed(2)}s`);
+          motion.setAttribute("repeatCount", "indefinite");
+          motion.setAttribute("path", `M ${nodeX.toFixed(1)},${nodeY.toFixed(1)} L ${hubX.toFixed(1)},${hubY.toFixed(1)}`);
+          dot.appendChild(motion);
+          group.appendChild(dot);
+        }
+
+        fragment.appendChild(group);
+      });
+
+      ecosystemSvg.replaceChildren(fragment);
+    };
+
+    const scheduleConnectors = () => {
+      if (!connectorFrame) connectorFrame = window.requestAnimationFrame(renderEcosystemConnectors);
+    };
+
+    const setActiveConnector = (index, active) => {
+      ecosystemBoard.classList.toggle("has-active-connector", active);
+      const group = ecosystemSvg.querySelector(`.ecosystem-connector-group[data-node-index="${index}"]`);
+      group?.classList.toggle("is-active", active);
+    };
+
+    ecosystemNodes.forEach((node, index) => {
+      node.addEventListener("mouseenter", () => setActiveConnector(index, true));
+      node.addEventListener("mouseleave", () => setActiveConnector(index, false));
+      node.addEventListener("focusin", () => setActiveConnector(index, true));
+      node.addEventListener("focusout", () => setActiveConnector(index, false));
+    });
+
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(scheduleConnectors).observe(ecosystemBoard);
+    }
+    window.addEventListener("resize", scheduleConnectors, { passive: true });
+    window.addEventListener("pageshow", scheduleConnectors);
+    reduceMotion.addEventListener?.("change", scheduleConnectors);
+    scheduleConnectors();
+  }
 })();

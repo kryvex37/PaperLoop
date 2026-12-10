@@ -1,44 +1,87 @@
 {% extends "admin/base.html" %}
-{% load static %}
+{% load static i18n %}
 
-{% block branding %}
-  <h1 id="site-name" class="paperloop-admin-branding">
-    <a href="{% url 'admin:index' %}">
-      <img src="{% static 'img/paperloop-logo.webp' %}" alt="" width="40" height="40">
-      <span>PaperLoop</span>
-    </a>
-  </h1>
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title|default:_('PaperLoop Admin') }}{% endblock %}
+
+{% block header %}
+  <header id="header" class="paperloop-admin-topbar">
+    <div class="paperloop-admin-topbar-left">
+      <button class="paperloop-sidebar-toggle" type="button" id="toggle-nav-sidebar" aria-label="Toggle sidebar" aria-controls="nav-sidebar" aria-expanded="true">
+        <svg class="pl-icon" aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-list"></use></svg>
+      </button>
+      <label class="visually-hidden" for="nav-filter">Search admin models</label>
+      <div class="paperloop-admin-global-search">
+        <svg class="pl-icon" aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-search"></use></svg>
+        <input type="search" id="nav-filter" placeholder="Search admin models…" aria-label="Search admin models">
+        <kbd>Ctrl K</kbd>
+      </div>
+    </div>
+    {% if has_permission %}
+      <div class="paperloop-admin-topbar-actions">
+        {% include "accounts/components/theme_switcher.html" with variant="dropdown" %}
+        {% if site_url %}<a class="paperloop-utility-link" href="{{ site_url }}" aria-label="View site" title="View site"><svg class="pl-icon" aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-list"></use></svg><span>View site</span></a>{% endif %}
+        {% if user.has_usable_password %}<a class="paperloop-utility-link" href="{% url 'admin:password_change' %}" aria-label="Change password" title="Change password"><svg class="pl-icon" aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-settings"></use></svg><span>Password</span></a>{% endif %}
+        <form id="logout-form" method="post" action="{% url 'admin:logout' %}">{% csrf_token %}<button class="paperloop-utility-link" type="submit"><svg class="pl-icon" aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-user-round"></use></svg><span>Log out</span></button></form>
+        {% if perms.accounts.view_user or perms.accounts.change_user %}<a class="paperloop-admin-primary-action" href="{% url 'admin:accounts_user_changelist' %}?verification_status__exact=pending">Review queue <span aria-hidden="true">↗</span></a>{% endif %}
+      </div>
+    {% endif %}
+  </header>
 {% endblock %}
 
+{% block nav-breadcrumbs %}{% endblock %}
+
 {% block nav-sidebar %}
-  <div class="paperloop-admin-sidebar-brand">
-    <a href="{% url 'admin:index' %}">
-      <img src="{% static 'img/paperloop-logo.webp' %}" alt="" width="40" height="40">
-      <span>PaperLoop</span>
-    </a>
-  </div>
-  <nav class="paperloop-admin-quicknav" aria-label="PaperLoop administration">
-    <div class="paperloop-admin-theme">{% include "accounts/components/theme_switcher.html" with variant="dropdown" %}</div>
-    <a href="{% url 'admin:index' %}" class="{% if request.resolver_match.url_name == 'index' %}is-active{% endif %}"><svg class="pl-icon" aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-layout-dashboard"></use></svg> Dashboard</a>
-    <div class="paperloop-admin-nav-label">Organizations</div>
-    <a href="{% url 'admin:accounts_educationalinstitution_changelist' %}"><svg class="pl-icon" aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-school"></use></svg> Institution directory</a>
-    <a href="{% url 'admin:accounts_recyclingprofile_changelist' %}"><svg class="pl-icon" aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-recycle"></use></svg> Recycler partners</a>
-    <a href="{% url 'admin:accounts_user_changelist' %}?verification_status__exact=pending"><svg class="pl-icon" aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-clipboard-check"></use></svg> Verification queue</a>
-    <div class="paperloop-admin-nav-label">Platform</div>
-    <a href="{% url 'admin:accounts_user_changelist' %}"><svg class="pl-icon" aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-users-round"></use></svg> User management</a>
-    <a href="{% url 'admin:index' %}#admin-platform-overview"><svg class="pl-icon" aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-chart-no-axes-combined"></use></svg> Platform overview</a>
-    <a href="{% url 'admin:accounts_transaction_changelist' %}"><svg class="pl-icon" aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-receipt-text"></use></svg> Transactions</a>
+  <nav class="sticky paperloop-admin-sidebar" id="nav-sidebar" aria-label="PaperLoop administration" aria-expanded="true">
+    <div class="paperloop-admin-sidebar-brand">
+      <a href="{% url 'admin:index' %}">
+        <img src="{% static 'img/paperloop-logo.webp' %}" alt="" width="40" height="40">
+        <span><strong>PaperLoop</strong><small>ADMIN WORKSPACE</small></span>
+      </a>
+    </div>
+    <div class="paperloop-admin-sidebar-scroll">
+      <div class="paperloop-admin-quicknav" aria-label="Main navigation">
+        <a href="{% url 'admin:index' %}" class="{% if request.resolver_match.url_name == 'index' %}is-active{% endif %}"{% if request.resolver_match.url_name == 'index' %} aria-current="page"{% endif %}><svg class="pl-icon" aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-layout-dashboard"></use></svg><span>Dashboard</span></a>
+        {% if perms.accounts.view_educationalinstitution or perms.accounts.change_educationalinstitution %}<a href="{% url 'admin:accounts_educationalinstitution_changelist' %}"><svg class="pl-icon" aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-school"></use></svg><span>Institution directory</span></a>{% endif %}
+        {% if perms.accounts.view_recyclingprofile or perms.accounts.change_recyclingprofile %}<a href="{% url 'admin:accounts_recyclingprofile_changelist' %}"><svg class="pl-icon" aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-recycle"></use></svg><span>Recycler partners</span></a>{% endif %}
+      </div>
+
+      <div class="paperloop-admin-nav-label">MANAGEMENT</div>
+      {% for app in available_apps %}
+        <details class="paperloop-admin-model-group" open>
+          <summary class="paperloop-admin-group-title">{{ app.name }}</summary>
+          <table><tbody>
+            {% for model in app.models %}
+              <tr class="{% if model.admin_url in request.path|urlencode %}current-model{% endif %}">
+                <th scope="row">
+                  {% if model.admin_url %}<a href="{{ model.admin_url }}"{% if model.admin_url in request.path|urlencode %} aria-current="page"{% endif %}>{{ model.name }}</a>{% else %}{{ model.name }}{% endif %}
+                </th>
+                <td>{% if model.add_url %}<a class="paperloop-model-add" href="{{ model.add_url }}" aria-label="Add {{ model.name }}" title="Add {{ model.name }}">+</a>{% endif %}</td>
+                <td>{% if model.admin_url %}<a class="paperloop-model-list" href="{{ model.admin_url }}" aria-label="Open {{ model.name }} list" title="Open {{ model.name }} list"><svg class="pl-icon" aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-list"></use></svg></a>{% endif %}</td>
+              </tr>
+            {% endfor %}
+          </tbody></table>
+        </details>
+      {% empty %}
+        <p class="paperloop-admin-no-models">You don’t have permission to manage any records.</p>
+      {% endfor %}
+    </div>
+
+    <div class="paperloop-admin-profile">
+      <span class="paperloop-admin-avatar" aria-hidden="true">{{ user.email|default:user.get_username|slice:":1"|upper }}</span>
+      <span class="paperloop-admin-profile-copy"><strong>{{ user.get_short_name|default:user.email }}</strong><small>{{ user.get_role_display|default:"Administrator" }}</small></span>
+      {% if perms.accounts.change_user %}<a href="{% url 'admin:accounts_user_change' user.pk %}" aria-label="Open admin profile" title="Account details"><svg class="pl-icon" aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-settings"></use></svg></a>{% endif %}
+    </div>
   </nav>
-  {{ block.super }}
 {% endblock %}
 
 {% block extrastyle %}
   {{ block.super }}
   <link rel="preload" href="{% static 'fonts/dm-sans-latin-400.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{% static 'fonts/manrope-latin-700.woff2' %}" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{% static 'css/admin-brand.css' %}?v=4">
+  <link rel="stylesheet" href="{% static 'css/admin-brand.css' %}?v=5">
   <link rel="stylesheet" href="{% static 'css/paperloop-visual.css' %}?v=1">
-  <link rel="stylesheet" href="{% static 'css/paperloop-themes.css' %}?v=16">
+  <link rel="stylesheet" href="{% static 'css/paperloop-themes.css' %}?v=18">
+  <link rel="stylesheet" href="{% static 'css/admin-dashboard.css' %}?v=2">
   <script>
     (() => { const key = "paperloop.theme"; const valid = ["light", "dark", "forest", "system"]; let saved = "system"; try { const value = localStorage.getItem(key); if (valid.includes(value)) saved = value; } catch (_) {} const dark = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)").matches : false; document.documentElement.dataset.themePreference = saved; document.documentElement.dataset.theme = saved === "system" ? (dark ? "dark" : "light") : saved; })();
   </script>
@@ -47,7 +90,8 @@
 {% block extrabody %}
   {{ block.super }}
   <script src="{% static 'js/vendor/gsap.min.js' %}?v=3.15.1" defer></script>
-  <script src="{% static 'js/admin-actions.js' %}" defer></script>
-  <script src="{% static 'js/theme-system.js' %}?v=1" defer></script>
+  <script src="{% static 'js/admin-actions.js' %}?v=2" defer></script>
+  <script src="{% static 'js/theme-system.js' %}?v=2" defer></script>
   <script src="{% static 'js/institution-ui.js' %}?v=7" defer></script>
+  <script src="{% static 'js/admin-dashboard.js' %}?v=1" defer></script>
 {% endblock %}

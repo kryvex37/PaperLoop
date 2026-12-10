@@ -30,10 +30,19 @@ class AdminVerificationFR02Tests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "PaperLoop operations")
-        self.assertContains(response, "paperloop-admin-overview-card")
+        self.assertContains(response, "admin-kpi-card")
         self.assertContains(response, "admin-brand.css")
-        self.assertContains(response, "Platform overview")
+        self.assertContains(response, "admin-dashboard.css?v=2")
+        self.assertContains(response, "Collections &amp; listings")
+        self.assertContains(response, "Monthly activity")
+        self.assertContains(response, "Recent activity")
+        self.assertContains(response, "Paper breakdown")
+        self.assertEqual(response.content.decode().count('id="nav-sidebar"'), 1)
+        self.assertNotContains(response, "Start typing to filter")
+        self.assertNotContains(response, "Welcome,")
         self.assertContains(response, reverse("admin:accounts_user_changelist"))
+        metrics = {item["label"]: item for item in response.context["admin_dashboard"]["metrics"]}
+        self.assertEqual(metrics["Pending reviews"]["value"], 1)
 
     def action_request(self):
         request = self.factory.post("/admin/accounts/user/")
