@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Chat · PaperLoop{% endblock %}
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'css/chat.css' %}?v=1">
+{% endblock %}
+
+{% block topbar_workspace %}
+  {% if user.role == 'partner' %}Recycler workspace{% elif user.role == 'institution' %}Institution workspace{% else %}Admin workspace{% endif %}
+{% endblock %}
+{% block topbar_section %}Messaging{% endblock %}
+{% block topbar_title %}PaperLoop Chat{% endblock %}
+{% block body_class %}institution-body{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-lg-4 py-4">
+  <div class="row g-4">
+    <!-- Role-aware Sidebar -->
+    <div class="col-12 col-lg-3 col-xl-2">
+      {% if user.role == 'institution' %}
+        {% include "accounts/components/institution_sidebar.html" with active_nav="chat" %}
+      {% elif user.role == 'partner' %}
+        {% include "accounts/components/recycler_sidebar.html" with active_nav="chat" %}
+      {% else %}
+        {% include "marketplace/components/admin_sidebar.html" with active_nav="chat" %}
+      {% endif %}
+    </div>
+
+    <!-- Two-Pane Chat Box -->
+    <div class="col-12 col-lg-9 col-xl-10">
+      <div class="chat-workspace">
+        <!-- Left Pane: Search, Conversations, Eligible Contacts -->
+        <aside class="chat-sidebar" aria-label="Conversations and contacts">
+          <div class="chat-sidebar-header">
+            <h1 class="chat-sidebar-title">Messages</h1>
+            <form method="get" action="{% url 'chat_workspace' %}" class="chat-search-box" role="search">
+              <svg aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-search"></use></svg>
+              <input
+                type="search"
+                name="q"
+                value="{{ query }}"
+                placeholder="Search contacts or chats..."
+                aria-label="Search contacts or conversations"
+              >
+            </form>
+          </div>
+
+          <div class="chat-list-scroll">
+            {% if thread_items %}
+              <div class="chat-list-label">Conversations</div>
+              {% for item in thread_items %}
+                <a
+                  href="{% url 'chat_thread' item.thread.pk %}{% if query %}?q={{ query|urlencode }}{% endif %}"
+                  class="chat-thread-item {% if active_thread and active_thread.pk == item.thread.pk %}active{% endif %}"
+                >
+                  <span class="chat-avatar" aria-hidden="true">{{ item.other_name|slice:":1"|upper }}</span>
+                  <span class="chat-item-body">
+                    <span class="chat-item-top">
+                      <span class="chat-item-name">{{ item.other_name }}</span>
+                      <span class="chat-role-badge">{{ item.role_badge }}</span>
+                    </span>
+                    <span class="chat-item-preview">
+                      <span class="chat-item-snippet">
+                        {% if item.last_message %}
+                          {{ item.last_message.body|truncatechars:38 }}
+                        {% else %}
+                          No messages yet
+                        {% endif %}
+                      </span>
+                      {% if item.unread_count %}
+                        <span class="chat-unread-badge" aria-label="{{ item.unread_count }} unread">{{ item.unread_count }}</span>
+                      {% endif %}
+                    </span>
+                  </span>
+                </a>
+              {% endfor %}
+            {% endif %}
+
+            {% if contacts %}
+              <div class="chat-list-label">Start a conversation</div>
+              {% for contact in contacts %}
+                <form method="post" action="{% url 'chat_start' contact.user.pk %}">
+                  {% csrf_token %}
+                  <button type="submit" class="chat-thread-item">
+                    <span class="chat-avatar" aria-hidden="true">{{ contact.display_name|slice:":1"|upper }}</span>
+                    <span class="chat-item-body">
+                      <span class="chat-item-top">
+                        <span class="chat-item-name">{{ contact.display_name }}</span>
+                        <span class="chat-role-badge">{{ contact.role_badge }}</span>
+                      </span>
+                      <span class="chat-item-preview">
+                        <span class="chat-item-snippet">{{ contact.user.email }}</span>
+                      </span>
+                    </span>
+                  </button>
+                </form>
+              {% endfor %}
+            {% endif %}
+
+            {% if not thread_items and not contacts %}
+              <div class="p-3 text-center small" style="color: var(--text-secondary);">
+                No eligible contacts found.
+              </div>
+            {% endif %}
+          </div>
+        </aside>
+
+        <!-- Right Pane: Active Thread -->
+        <section class="chat-main" aria-label="Active conversation">
+          {% if active_thread %}
+            <header class="chat-header">
+              <div class="chat-header-user">
+                <span class="chat-avatar" aria-hidden="true">{{ active_other_name|slice:":1"|upper }}</span>
+                <div>
+                  <div class="d-flex align-items-center gap-2">
+                    <h2 class="chat-header-name">{{ active_other_name }}</h2>
+                    <span class="chat-role-badge">{{ active_other_badge }}</span>
+                  </div>
+                  <div class="chat-header-sub">{{ active_other_user.email }}</div>
+                </div>
+              </div>
+
+              {% if active_thread.listing %}
+                <a href="{% url 'marketplace_detail' active_thread.listing.pk %}" class="chat-listing-pill">
+                  <span>Listing #{{ active_thread.listing.pk }}</span>
+                  <span>· {{ active_thread.listing.quantity_kg|floatformat:0 }} kg</span>
+                </a>
+              {% endif %}
+            </header>
+
+            <div class="chat-messages" data-chat-messages>
+              {% for msg in active_messages %}
+                <div class="chat-bubble-row {% if msg.sender_id == user.id %}is-self{% else %}is-other{% endif %}">
+                  <div class="chat-bubble-meta">
+                    {{ msg.sender.organization_name|default:msg.sender.email }} · {{ msg.created_at|date:"M d, H:i" }}
+                  </div>
+                  <div class="chat-bubble">{{ msg.body }}</div>
+                </div>
+              {% empty %}
+                <div class="chat-empty-state" data-chat-empty-thread>
+                  <p class="fw-bold mb-1">Start the conversation</p>
+                  <p class="small mb-0">Send a message to {{ active_other_name }} below.</p>
+                </div>
+              {% endfor %}
+            </div>
+
+            <form method="post" action="{% url 'chat_send' active_thread.pk %}" class="chat-composer" data-chat-form>
+              {% csrf_token %}
+              <textarea
+                name="body"
+                rows="1"
+                class="chat-input"
+                placeholder="Write a message... (Enter to send, Shift+Enter for new line)"
+                aria-label="Message body"
+                data-chat-input
+                required
+              ></textarea>
+              <button type="submit" class="chat-send-btn" data-chat-send>Send</button>
+            </form>
+          {% else %}
+            <div class="chat-empty-state">
+              <div class="chat-empty-icon" aria-hidden="true">
+                <svg class="pl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </div>
+              <h2 class="h5 fw-bold mb-1" style="color: var(--text-primary);">PaperLoop Messaging</h2>
+              <p class="small mb-0" style="max-width: 360px;">
+                Select an existing conversation or choose an eligible contact on the left to start chatting.
+              </p>
+            </div>
+          {% endif %}
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="{% static 'js/chat.js' %}?v=1" defer></script>
+{% endblock %}

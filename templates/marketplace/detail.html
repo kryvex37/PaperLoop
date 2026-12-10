@@ -1,0 +1,239 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ listing.display_title }} · Marketplace · PaperLoop{% endblock %}
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'css/marketplace.css' %}?v=1">
+{% endblock %}
+
+{% block topbar_workspace %}
+  {% if user.role == 'partner' %}Recycler workspace{% elif user.role == 'institution' %}Institution workspace{% else %}Admin workspace{% endif %}
+{% endblock %}
+{% block topbar_section %}Marketplace{% endblock %}
+{% block topbar_title %}{{ listing.display_title }}{% endblock %}
+{% block body_class %}institution-body{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-lg-4 py-4">
+  <div class="row g-4">
+    <!-- Role-aware Sidebar -->
+    <div class="col-12 col-lg-3 col-xl-2">
+      {% if user.role == 'institution' %}
+        {% include "accounts/components/institution_sidebar.html" with active_nav="marketplace" %}
+      {% elif user.role == 'partner' %}
+        {% include "accounts/components/recycler_sidebar.html" with active_nav="marketplace" %}
+      {% else %}
+        {% include "marketplace/components/admin_sidebar.html" with active_nav="marketplace" %}
+      {% endif %}
+    </div>
+
+    <!-- Listing Detail Content -->
+    <div class="col-12 col-lg-9 col-xl-10">
+      <a href="{% url 'marketplace_feed' %}" class="mp-breadcrumb">
+        <span aria-hidden="true">←</span> Back to Marketplace
+      </a>
+
+      <div class="mp-detail-grid mt-2">
+        <!-- Left Column: Visual / Category Card -->
+        <div class="mp-detail-visual">
+          <div class="mp-detail-image-wrap">
+            {% if listing.photo %}
+              <img src="{% url 'marketplace_listing_photo' listing.pk %}" alt="{{ listing.display_title }}">
+            {% else %}
+              <div class="mp-card-placeholder">
+                <svg aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-recycle"></use></svg>
+                <span class="fw-bold">{{ listing.get_paper_type_display }}</span>
+                <span class="small">{{ listing.quantity_kg|floatformat:0 }} kg lot</span>
+              </div>
+            {% endif %}
+            <span class="mp-card-badge">{{ listing.get_paper_type_display }}</span>
+            <span class="mp-card-time">{{ listing.get_status_display }}</span>
+          </div>
+          <div class="mp-detail-summary-bar">
+            <span>Listing #{{ listing.pk }}</span>
+            <span>Posted {{ listing.created_at|timesince }} ago</span>
+          </div>
+        </div>
+
+        <!-- Right Column: Title, Institution, Metrics, CTA -->
+        <div class="mp-detail-panel">
+          <span class="mp-hero-eyebrow">{{ listing.get_paper_type_display }}</span>
+          <h1 class="mp-detail-title">{{ listing.display_title }}</h1>
+          <p class="mp-detail-listed-by">
+            Listed by <strong>{{ listing.institution.user.organization_name }}</strong>
+            {% if listing.display_city %} · {{ listing.display_city }}{% endif %}
+          </p>
+
+          <div class="mp-detail-metrics">
+            <div class="mp-metric-box">
+              <span>Weight</span>
+              <strong>{{ listing.quantity_kg|floatformat:2 }} kg</strong>
+            </div>
+            <div class="mp-metric-box">
+              <span>Est. Rate</span>
+              <strong>৳{{ listing.indicative_rate|floatformat:0 }}/kg</strong>
+            </div>
+            <div class="mp-metric-box">
+              <span>Est. Value</span>
+              <strong>৳{{ listing.indicative_total|floatformat:0 }}</strong>
+            </div>
+          </div>
+
+          {% if can_request_pickup %}
+            <form method="post" action="{% url 'marketplace_request_pickup' listing.pk %}" class="d-flex flex-column gap-2">
+              {% csrf_token %}
+              <input
+                type="text"
+                name="notes"
+                class="form-control"
+                placeholder="Optional pickup note or preferred window..."
+                aria-label="Pickup note"
+              >
+              <button type="submit" class="mp-btn-primary">Request pickup</button>
+            </form>
+          {% elif is_owner %}
+            <div class="d-flex flex-wrap gap-2">
+              <a href="{% url 'accounts:listing_edit' listing.pk %}" class="mp-btn-primary" style="width: auto;">Edit listing</a>
+              <a href="{% url 'accounts:listing_recommendations' listing.pk %}" class="mp-btn-secondary">View AI partner matches</a>
+            </div>
+          {% elif active_collection %}
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 p-3 rounded-3" style="background: var(--bg-surface-elevated); border: 1px solid var(--border-subtle);">
+              <div>
+                <div class="fw-bold small">Pickup {{ active_collection.get_status_display }}</div>
+                <div class="small" style="color: var(--text-secondary);">Partner: {{ active_collection.partner.user.organization_name }}</div>
+              </div>
+              <a href="{% url 'marketplace_feed' %}" class="mp-btn-secondary">Browse more lots</a>
+            </div>
+          {% else %}
+            <div class="d-flex flex-wrap gap-2">
+              <a href="{% url 'marketplace_feed' %}" class="mp-btn-secondary">Browse more listings</a>
+              {% if user.is_staff %}
+                <a href="{% url 'admin:accounts_paperlisting_change' listing.pk %}" class="mp-btn-primary" style="width: auto;">Open in Admin</a>
+              {% endif %}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Working Tabs: Overview, History, Metadata, Properties -->
+      <section class="mp-tabs" data-mp-tabs aria-label="Listing details">
+        <div class="mp-tablist" role="tablist">
+          <button type="button" class="mp-tab" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" tabindex="0">Overview</button>
+          <button type="button" class="mp-tab" role="tab" id="tab-history" aria-controls="panel-history" aria-selected="false" tabindex="-1">History</button>
+          <button type="button" class="mp-tab" role="tab" id="tab-metadata" aria-controls="panel-metadata" aria-selected="false" tabindex="-1">Metadata</button>
+          <button type="button" class="mp-tab" role="tab" id="tab-properties" aria-controls="panel-properties" aria-selected="false" tabindex="-1">Properties</button>
+        </div>
+
+        <div id="panel-overview" class="mp-tabpanel" role="tabpanel" aria-labelledby="tab-overview">
+          <h2 class="h6 fw-bold mb-2">Listing Description</h2>
+          <p class="mb-3" style="color: var(--text-secondary);">
+            {{ listing.description|default:"No additional description provided by the institution." }}
+          </p>
+          <div class="mp-prop-grid">
+            <div class="mp-prop-item">
+              <span>Pickup Location</span>
+              <strong>{{ listing.pickup_address|default:listing.display_city }}</strong>
+            </div>
+            <div class="mp-prop-item">
+              <span>Available Window</span>
+              <strong>
+                {% if listing.available_from or listing.available_until %}
+                  {{ listing.available_from|default:"Now" }} – {{ listing.available_until|default:"Open" }}
+                {% else %}
+                  Flexible schedule
+                {% endif %}
+              </strong>
+            </div>
+            <div class="mp-prop-item">
+              <span>Estimated CO₂ Saved</span>
+              <strong>{{ impact.co2_saved_kg|floatformat:1 }} kg</strong>
+            </div>
+            <div class="mp-prop-item">
+              <span>Trees Equivalent</span>
+              <strong>{{ impact.trees_saved|floatformat:2 }} trees</strong>
+            </div>
+          </div>
+        </div>
+
+        <div id="panel-history" class="mp-tabpanel" role="tabpanel" aria-labelledby="tab-history" hidden>
+          <h2 class="h6 fw-bold mb-3">Listing &amp; Collection Events</h2>
+          {% if collections %}
+            <div class="table-responsive">
+              <table class="mp-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Event</th>
+                    <th scope="col">Partner</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Requested</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for col in collections %}
+                    <tr>
+                      <td>Collection #{{ col.pk }}</td>
+                      <td>{{ col.partner.user.organization_name }}</td>
+                      <td>{{ col.get_status_display }}</td>
+                      <td>{{ col.requested_at|date:"M d, Y H:i" }}</td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          {% else %}
+            <p class="mb-0" style="color: var(--text-secondary);">Published on {{ listing.created_at|date:"M d, Y H:i" }}. No pickup requests recorded yet.</p>
+          {% endif %}
+        </div>
+
+        <div id="panel-metadata" class="mp-tabpanel" role="tabpanel" aria-labelledby="tab-metadata" hidden>
+          <div class="mp-prop-grid">
+            <div class="mp-prop-item">
+              <span>Listing ID</span>
+              <strong>#{{ listing.pk }}</strong>
+            </div>
+            <div class="mp-prop-item">
+              <span>Status</span>
+              <strong>{{ listing.get_status_display }}</strong>
+            </div>
+            <div class="mp-prop-item">
+              <span>Institution Type</span>
+              <strong>{{ listing.institution.institution_type|default:"Educational Institution" }}</strong>
+            </div>
+            <div class="mp-prop-item">
+              <span>Created At</span>
+              <strong>{{ listing.created_at|date:"M d, Y H:i" }}</strong>
+            </div>
+            <div class="mp-prop-item">
+              <span>Last Updated</span>
+              <strong>{{ listing.updated_at|date:"M d, Y H:i" }}</strong>
+            </div>
+          </div>
+        </div>
+
+        <div id="panel-properties" class="mp-tabpanel" role="tabpanel" aria-labelledby="tab-properties" hidden>
+          <div class="mp-prop-grid">
+            <div class="mp-prop-item">
+              <span>Paper Category</span>
+              <strong>{{ listing.get_paper_type_display }}</strong>
+            </div>
+            <div class="mp-prop-item">
+              <span>Grade Details</span>
+              <strong>{{ listing.category_details|default:"Standard grade" }}</strong>
+            </div>
+            <div class="mp-prop-item">
+              <span>Quantity</span>
+              <strong>{{ listing.quantity_kg|floatformat:2 }} kg</strong>
+            </div>
+            <div class="mp-prop-item">
+              <span>City / Country</span>
+              <strong>{{ listing.display_city }}{% if listing.pickup_country %}, {{ listing.pickup_country }}{% endif %}</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script src="{% static 'js/marketplace.js' %}?v=1" defer></script>
+{% endblock %}

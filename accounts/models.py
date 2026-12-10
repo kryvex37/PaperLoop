@@ -320,3 +320,119 @@ class Transaction(models.Model):
         from .impact import calculate_impact_metrics
         return calculate_impact_metrics(self.quantity_kg)
 
+
+def _chat_role_bucket(user):
+    if user is None or not getattr(user, "is_active", False):
+        return None
+    if user.role == UserRole.PLATFORM_ADMIN or user.is_staff or user.is_superuser:
+        return "admin"
+    if user.role == UserRole.EDUCATIONAL_INSTITUTION:
+        return "institution"
+    if user.role == UserRole.RECYCLING_PARTNER:
+        return "partner"
+    return None
+
+
+def can_users_chat(user_a, user_b):
+    """Allow (Admin, Institution), (Admin, Recycler), and (Institution, Recycler) in either direction."""
+    if user_a is None or user_b is None or user_a.pk is None or user_b.pk is None:
+        return False
+    if user_a.pk == user_b.pk:
+        return False
+    role_a = _chat_role_bucket(user_a)
+    role_b = _chat_role_bucket(user_b)
+    if not role_a or not role_b:
+        return False
+    allowed_pairs = {
+        frozenset(("admin", "institution")),
+        frozenset(("admin", "partner")),
+        frozenset(("institution", "partner")),
+    }
+    return frozenset((role_a, role_b)) in allowed_pairs
+
+
+class ChatThread(models.Model):
+    """Direct 1:1 conversation thread between two eligible PaperLoop accounts."""
+
+    participant_low = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name="chat_threads_low",
+    )
+    participant_high = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name="chat_threads_high",
+    )
+    listing = models.ForeignKey(
+        PaperListing,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="chat_threads",
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ("-updated_at",)
+        constraints = [
+            models.UniqueConstraint(
+                fields=("participant_low", "participant_high"),
+                name="unique_chat_thread_pair",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(participant_low__lt=F("participant_high")),
+                name="chat_thread_ordered_participants",
+            ),
+        ]
+
+    @classmethod
+    def get_or_create_for_users(cls, user_a, user_b, listing=None):
+        low, high = (user_a, user_b) if user_a.pk < user_b.pk else (user_b, user_a)
+        thread, created = cls.objects.get_or_create(
+            participant_low=low,
+            participant_high=high,
+            defaults={"listing": listing},
+        )
+        if not created and listing is not None and thread.listing_id is None:
+            thread.listing = listing
+            thread.save(update_fields=["listing", "updated_at"])
+        return thread, created
+
+    def has_participant(self, user):
+        return user.pk in (self.participant_low_id, self.participant_high_id)
+
+    def other_participant(self, user):
+        if user.pk == self.participant_low_id:
+            return self.participant_high
+        return self.participant_low
+
+    def __str__(self):
+        return f"ChatThread #{self.pk}: {self.participant_low} <-> {self.participant_high}"
+
+
+class ChatMessage(models.Model):
+    """Single message within a ChatThread."""
+
+    thread = models.ForeignKey(
+        ChatThread,
+        on_delete=models.CASCADE,
+        related_name="messages",
+    )
+    sender = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name="sent_chat_messages",
+    )
+    body = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True, db_index=True)
+    is_read = models.BooleanField(default=False, db_index=True)
+
+    class Meta:
+        ordering = ("created_at", "id")
+
+    def __str__(self):
+        return f"ChatMessage #{self.pk} by {self.sender}"
+
+
