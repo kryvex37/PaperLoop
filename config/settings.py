@@ -47,6 +47,7 @@ def env_bool(name, default=False):
 
 
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "django-insecure-paperloop-local-development-key")
+GOOGLE_MAPS_API_KEY = os.getenv("GOOGLE_MAPS_API_KEY", "")
 DEBUG = env_bool("DJANGO_DEBUG", True)
 if not DEBUG and (
     not os.environ.get("DJANGO_SECRET_KEY")
@@ -93,6 +94,7 @@ TEMPLATES = [
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
                 "accounts.admin_dashboard_context.admin_dashboard_context",
+                "config.context_processors.google_maps_api_key",
             ],
         },
     },

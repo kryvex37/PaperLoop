@@ -72,6 +72,8 @@ class InstitutionListingWorkflowFR03FR05Tests(TransactionTestCase):
             "pickup_address": "12 Green Road",
             "pickup_city": "Dhaka",
             "pickup_country": "Bangladesh",
+            "latitude": "23.7806",
+            "longitude": "90.4070",
             "available_from": "",
             "available_until": "",
         }
@@ -106,6 +108,12 @@ class InstitutionListingWorkflowFR03FR05Tests(TransactionTestCase):
         self.assertEqual(published.status, PaperListing.Status.AVAILABLE)
         self.assertEqual(published.quantity_kg, Decimal("425.50"))
         self.assertEqual(published.pickup_country, "Bangladesh")
+        self.institution.refresh_from_db()
+        self.assertAlmostEqual(self.institution.latitude, 23.7806)
+        self.assertAlmostEqual(self.institution.longitude, 90.4070)
+        self.assertEqual(self.institution.address, published.pickup_address)
+        self.assertEqual(self.institution.city, published.pickup_city)
+        self.assertEqual(self.institution.country, published.pickup_country)
 
         draft_response = self.client.post(
             reverse("accounts:listing_create"),

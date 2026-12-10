@@ -1,4 +1,5 @@
 from decimal import Decimal
+from math import isfinite
 from django import forms
 from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 from django.core.exceptions import ValidationError
@@ -221,6 +222,10 @@ class RecyclingProfileForm(forms.ModelForm):
             self.add_error("latitude", "Set your pickup hub latitude using the search bar or interactive map pin.")
         if cleaned.get("longitude") is None:
             self.add_error("longitude", "Set your pickup hub longitude using the search bar or interactive map pin.")
+        for name in ("latitude", "longitude"):
+            value = cleaned.get(name)
+            if value is not None and not isfinite(value):
+                self.add_error(name, "Enter a finite coordinate from a valid location selection.")
         return cleaned
 
     def save(self, commit=True):
@@ -257,6 +262,22 @@ class EducationalInstitutionProfileForm(forms.ModelForm):
         self.fields["longitude"].help_text = "Decimal longitude for pickup clustering."
         for field in self.fields.values():
             field.widget.attrs["class"] = "form-control"
+
+    def clean(self):
+        cleaned = super().clean()
+        latitude = cleaned.get("latitude")
+        longitude = cleaned.get("longitude")
+        if (latitude is None) != (longitude is None):
+            self.add_error("latitude", "Set both coordinates from the same location selection.")
+            self.add_error("longitude", "Set both coordinates from the same location selection.")
+        for name, value in (("latitude", latitude), ("longitude", longitude)):
+            if value is not None and not isfinite(value):
+                self.add_error(name, "Enter a finite coordinate from a valid location selection.")
+        for name in ("address", "city", "country"):
+            value = cleaned.get(name)
+            if value:
+                cleaned[name] = " ".join(value.split())
+        return cleaned
 
 
 class PartnerDirectoryFilterForm(forms.Form):
