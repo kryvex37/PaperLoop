@@ -1,0 +1,147 @@
+/* PaperLoop admin neural polish: topbar, KPI cards, sidebar/action controls.
+   Loaded after admin-brand.css, paperloop-themes.css and admin-dashboard.css. */
+
+/* ---- 1. Top-right controls: LOG OUT visibility in every theme ---- */
+.paperloop-admin-topbar-actions #logout-form { display: flex; align-items: center; margin: 0; }
+.paperloop-admin-topbar-actions .paperloop-utility-link { white-space: nowrap; flex: 0 0 auto; }
+
+html[data-theme="light"] body .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]),
+html[data-theme="light"] body .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link { color: #111827 !important; }
+html[data-theme="light"] body .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]):hover,
+html[data-theme="light"] body .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]):focus-visible,
+html[data-theme="light"] body .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link:hover,
+html[data-theme="light"] body .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link:focus-visible { color: #14532D !important; }
+
+html[data-theme="dark"] body .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]),
+html[data-theme="dark"] body .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link,
+html[data-theme="forest"] body .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]),
+html[data-theme="forest"] body .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link { color: #F9FAFB !important; }
+html[data-theme="dark"] body .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]):hover,
+html[data-theme="dark"] body .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]):focus-visible,
+html[data-theme="dark"] body .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link:hover,
+html[data-theme="dark"] body .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link:focus-visible,
+html[data-theme="forest"] body .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]):hover,
+html[data-theme="forest"] body .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]):focus-visible,
+html[data-theme="forest"] body .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link:hover,
+html[data-theme="forest"] body .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link:focus-visible { color: #4ADE80 !important; }
+
+@media (prefers-color-scheme: light) {
+  html[data-theme="system"] body .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]),
+  html[data-theme="system"] body .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link { color: #111827 !important; }
+  html[data-theme="system"] body .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]):hover,
+  html[data-theme="system"] body .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]):focus-visible,
+  html[data-theme="system"] body .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link:hover,
+  html[data-theme="system"] body .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link:focus-visible { color: #14532D !important; }
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-theme="system"] body .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]),
+  html[data-theme="system"] body .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link { color: #F9FAFB !important; }
+  html[data-theme="system"] body .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]):hover,
+  html[data-theme="system"] body .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]):focus-visible,
+  html[data-theme="system"] body .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link:hover,
+  html[data-theme="system"] body .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link:focus-visible { color: #4ADE80 !important; }
+}
+
+/* ---- 2. KPI pills & sublines: no clipping where space allows ---- */
+.admin-dashboard-heading > div { min-width: 0; }
+.admin-dashboard-heading-link { flex: 0 0 auto; }
+.admin-kpi-card > * { min-width: 0; }
+.admin-kpi-top { min-width: 0; flex-wrap: nowrap; }
+.admin-kpi-top > * { min-width: 0; }
+.admin-kpi-trend {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  overflow-wrap: break-word;
+  text-align: center;
+  line-height: 1.3;
+}
+.admin-kpi-label, .admin-kpi-value { min-width: 0; overflow-wrap: break-word; }
+.admin-kpi-bottom { min-width: 0; }
+.admin-kpi-bottom > span {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  overflow-wrap: break-word;
+  line-height: 1.35;
+}
+.admin-kpi-bottom svg { flex: 0 1 80px; min-width: 0; }
+
+/* ---- 3. Interactive states: hover lift, tint highlight, focus rings ---- */
+.admin-kpi-card { transition: transform .18s ease, border-color .18s ease, background-color .18s ease, box-shadow .18s ease; }
+.admin-kpi-card:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--color-primary) 55%, var(--color-border));
+  background-color: color-mix(in srgb, var(--color-primary) 4%, var(--color-card-bg));
+}
+.admin-kpi-card:focus-visible,
+.paperloop-admin-quicknav a:focus-visible,
+.paperloop-admin-model-group th a:focus-visible,
+.paperloop-admin-model-group td a:focus-visible,
+.paperloop-admin-group-title:focus-visible,
+.paperloop-admin-profile > a:focus-visible,
+.paperloop-admin-sidebar-brand a:focus-visible,
+.paperloop-utility-link:focus-visible,
+.paperloop-admin-primary-action:focus-visible,
+.paperloop-sidebar-toggle:focus-visible,
+.admin-dashboard-heading-link:focus-visible,
+.admin-panel-link:focus-visible,
+.paperloop-admin-topbar-actions .pl-theme-trigger:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.paperloop-admin-quicknav a,
+.paperloop-admin-model-group th a,
+.paperloop-admin-model-group td a,
+.paperloop-admin-group-title,
+.paperloop-admin-profile > a,
+.paperloop-utility-link,
+.paperloop-sidebar-toggle,
+.paperloop-admin-primary-action,
+.admin-dashboard-heading-link,
+.admin-panel-link,
+.paperloop-admin-topbar-actions .pl-theme-trigger {
+  transition: transform .18s ease, border-color .18s ease, background-color .18s ease, color .18s ease, box-shadow .18s ease;
+}
+
+.paperloop-admin-quicknav a:hover,
+.paperloop-admin-model-group th a:hover,
+.paperloop-admin-model-group td a:hover,
+.paperloop-admin-profile > a:hover,
+.paperloop-utility-link:hover,
+.paperloop-sidebar-toggle:hover,
+.admin-dashboard-heading-link:hover,
+.admin-panel-link:hover,
+.paperloop-admin-topbar-actions .pl-theme-trigger:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--color-primary) 45%, var(--color-border));
+}
+.paperloop-admin-primary-action:hover { transform: translateY(-1px); }
+.paperloop-admin-group-title:hover { color: var(--color-primary); }
+
+/* ---- 4. Responsive wrapping on narrower viewports ---- */
+@media (max-width: 1000px) {
+  .admin-kpi-top { flex-wrap: wrap; }
+  .admin-kpi-trend { flex: 1 1 100%; }
+  .admin-kpi-bottom { flex-wrap: wrap; }
+}
+@media (max-width: 900px) {
+  html[data-theme] body:has(.paperloop-admin-dashboard) #header { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 10px; row-gap: 8px; }
+  .paperloop-admin-topbar-actions { flex-wrap: wrap; justify-content: flex-end; }
+  .paperloop-admin-global-search { flex: 1 1 200px; width: auto; min-width: 0; }
+}
+@media (max-width: 767px) {
+  #logout-form .paperloop-utility-link { width: auto; min-height: 36px; padding: 0 10px; }
+  #logout-form .paperloop-utility-link span { display: inline; }
+  .admin-kpi-trend { max-width: none; }
+}
+@media (max-width: 520px) {
+  .admin-kpi-trend { max-width: none; }
+  .admin-kpi-bottom svg { flex-basis: 52px; }
+}

@@ -21,7 +21,7 @@
         {% include "accounts/components/theme_switcher.html" with variant="dropdown" %}
         {% if site_url %}<a class="paperloop-utility-link" href="{{ site_url }}" aria-label="View site" title="View site"><svg class="pl-icon" aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-list"></use></svg><span>View site</span></a>{% endif %}
         {% if user.has_usable_password %}<a class="paperloop-utility-link" href="{% url 'admin:password_change' %}" aria-label="Change password" title="Change password"><svg class="pl-icon" aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-settings"></use></svg><span>Password</span></a>{% endif %}
-        <form id="logout-form" method="post" action="{% url 'admin:logout' %}">{% csrf_token %}<button class="paperloop-utility-link" type="submit"><svg class="pl-icon" aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-user-round"></use></svg><span>Log out</span></button></form>
+        <form id="logout-form" method="post" action="{% url 'admin:logout' %}">{% csrf_token %}<button class="paperloop-utility-link" type="submit" aria-label="Log out" title="Log out"><svg class="pl-icon" aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-user-round"></use></svg><span>Log out</span></button></form>
         {% if perms.accounts.view_user or perms.accounts.change_user %}<a class="paperloop-admin-primary-action" href="{% url 'admin:accounts_user_changelist' %}?verification_status__exact=pending">Review queue <span aria-hidden="true">↗</span></a>{% endif %}
       </div>
     {% endif %}
@@ -92,6 +92,7 @@
   <link rel="stylesheet" href="{% static 'css/paperloop-visual.css' %}?v=1">
   <link rel="stylesheet" href="{% static 'css/paperloop-themes.css' %}?v=18">
   <link rel="stylesheet" href="{% static 'css/admin-dashboard.css' %}?v=3">
+  <link rel="stylesheet" href="{% static 'css/admin_neural.css' %}?v=1">
   <script>
     (() => { const key = "paperloop.theme"; const valid = ["light", "dark", "forest", "system"]; let saved = "system"; try { const value = localStorage.getItem(key); if (valid.includes(value)) saved = value; } catch (_) {} const dark = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)").matches : false; document.documentElement.dataset.themePreference = saved; document.documentElement.dataset.theme = saved === "system" ? (dark ? "dark" : "light") : saved; })();
   </script>
