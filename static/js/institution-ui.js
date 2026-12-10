@@ -149,6 +149,7 @@
 
   const closeSidebarDrawer = () => {
     if (workspaceSidebar) workspaceSidebar.classList.remove("is-drawer-open");
+    document.querySelectorAll(".site-header > nav.is-open").forEach((nav) => nav.classList.remove("is-open"));
     sidebarBackdrop.classList.remove("is-active");
     const toggle = document.querySelector(".mobile-nav-toggle");
     if (toggle) toggle.setAttribute("aria-expanded", "false");

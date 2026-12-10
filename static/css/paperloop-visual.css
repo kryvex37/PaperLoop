@@ -205,11 +205,7 @@ body, button, input, select, textarea { font-family: var(--paperloop-font-body);
 .dashboard-hero.paperloop-shape-surface::after,
 .recycler-hero.paperloop-shape-surface::after { opacity: .16; }
 .signin-body .signin-story {
-  background-image: url("../img/paperloop-shape-field.svg"), radial-gradient(ellipse at 70% 58%, rgba(51, 150, 104, .36), transparent 38%), linear-gradient(145deg, #123e30 0%, #0d3026 62%, #09271f 100%);
-  background-repeat: no-repeat;
-  background-position: right 1% center, center, center;
-  background-size: min(60vw, 650px) auto, auto, auto;
-  background-blend-mode: screen, normal, normal;
+  background: linear-gradient(160deg, #16442E 0%, #103523 55%, #0A2418 100%);
 }
 .register-body .auth-intro {
   background-image: url("../img/paperloop-shape-field.svg"), radial-gradient(ellipse at 82% 75%, rgba(82, 167, 113, .38), transparent 42%), linear-gradient(145deg, #164d38 0%, #103b2d 58%, #0b3024 100%);

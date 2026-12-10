@@ -68,6 +68,14 @@
       {% endfor %}
     </div>
 
+    <div class="paperloop-admin-sidebar-status" aria-label="Workspace status">
+      <span class="paperloop-admin-status-dot" aria-hidden="true"></span>
+      <div>
+        <strong>Operations Live</strong>
+        <small>All verification &amp; sync active</small>
+      </div>
+    </div>
+
     <div class="paperloop-admin-profile">
       <span class="paperloop-admin-avatar" aria-hidden="true">{{ user.email|default:user.get_username|slice:":1"|upper }}</span>
       <span class="paperloop-admin-profile-copy"><strong>{{ user.get_short_name|default:user.email }}</strong><small>{{ user.get_role_display|default:"Administrator" }}</small></span>
@@ -83,7 +91,7 @@
   <link rel="stylesheet" href="{% static 'css/admin-brand.css' %}?v=5">
   <link rel="stylesheet" href="{% static 'css/paperloop-visual.css' %}?v=1">
   <link rel="stylesheet" href="{% static 'css/paperloop-themes.css' %}?v=18">
-  <link rel="stylesheet" href="{% static 'css/admin-dashboard.css' %}?v=2">
+  <link rel="stylesheet" href="{% static 'css/admin-dashboard.css' %}?v=3">
   <script>
     (() => { const key = "paperloop.theme"; const valid = ["light", "dark", "forest", "system"]; let saved = "system"; try { const value = localStorage.getItem(key); if (valid.includes(value)) saved = value; } catch (_) {} const dark = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)").matches : false; document.documentElement.dataset.themePreference = saved; document.documentElement.dataset.theme = saved === "system" ? (dark ? "dark" : "light") : saved; })();
   </script>
@@ -95,5 +103,5 @@
   <script src="{% static 'js/admin-actions.js' %}?v=2" defer></script>
   <script src="{% static 'js/theme-system.js' %}?v=2" defer></script>
   <script src="{% static 'js/institution-ui.js' %}?v=7" defer></script>
-  <script src="{% static 'js/admin-dashboard.js' %}?v=1" defer></script>
+  <script src="{% static 'js/admin-dashboard.js' %}?v=2" defer></script>
 {% endblock %}

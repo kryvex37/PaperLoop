@@ -18,21 +18,118 @@
     return (value || "").split(",").filter(Boolean).map((item) => Number(item));
   }
 
+  function smoothPath(coords) {
+    if (!coords.length) return "";
+    if (coords.length === 1) return `M${coords[0][0].toFixed(1)},${coords[0][1].toFixed(1)}`;
+    let d = `M${coords[0][0].toFixed(1)},${coords[0][1].toFixed(1)}`;
+    for (let i = 0; i < coords.length - 1; i++) {
+      const [x0, y0] = coords[i];
+      const [x1, y1] = coords[i + 1];
+      const cx = ((x0 + x1) / 2).toFixed(1);
+      d += ` C${cx},${y0.toFixed(1)} ${cx},${y1.toFixed(1)} ${x1.toFixed(1)},${y1.toFixed(1)}`;
+    }
+    return d;
+  }
+
+  function enhanceSparklines() {
+    const svgNs = "http://www.w3.org/2000/svg";
+    document.querySelectorAll(".admin-kpi-bottom svg").forEach((svg, idx) => {
+      const strokePath = svg.querySelector("path");
+      if (!strokePath || svg.dataset.enhanced) return;
+      svg.dataset.enhanced = "1";
+      const d = strokePath.getAttribute("d") || "";
+      const nums = d.match(/-?\d+(?:\.\d+)?/g);
+      if (!nums || nums.length < 4) return;
+      const firstX = nums[0];
+      const lastX = nums[nums.length - 2];
+      const lastY = nums[nums.length - 1];
+
+      const defs = document.createElementNS(svgNs, "defs");
+      const grad = document.createElementNS(svgNs, "linearGradient");
+      const gradId = `kpi-spark-fill-${idx}`;
+      grad.setAttribute("id", gradId);
+      grad.setAttribute("x1", "0");
+      grad.setAttribute("y1", "0");
+      grad.setAttribute("x2", "0");
+      grad.setAttribute("y2", "1");
+
+      const stop1 = document.createElementNS(svgNs, "stop");
+      stop1.setAttribute("offset", "0%");
+      stop1.setAttribute("stop-color", "var(--color-primary)");
+      stop1.setAttribute("stop-opacity", "0.26");
+
+      const stop2 = document.createElementNS(svgNs, "stop");
+      stop2.setAttribute("offset", "100%");
+      stop2.setAttribute("stop-color", "var(--color-primary)");
+      stop2.setAttribute("stop-opacity", "0.0");
+
+      grad.appendChild(stop1);
+      grad.appendChild(stop2);
+      defs.appendChild(grad);
+      svg.insertBefore(defs, strokePath);
+
+      const areaPath = document.createElementNS(svgNs, "path");
+      areaPath.setAttribute("d", `${d} L${lastX},38 L${firstX},38 Z`);
+      areaPath.setAttribute("fill", `url(#${gradId})`);
+      svg.insertBefore(areaPath, strokePath);
+
+      const dot = document.createElementNS(svgNs, "circle");
+      dot.setAttribute("cx", lastX);
+      dot.setAttribute("cy", lastY);
+      dot.setAttribute("r", "3.2");
+      dot.setAttribute("fill", "var(--color-primary)");
+      dot.setAttribute("stroke", "var(--color-card-bg)");
+      dot.setAttribute("stroke-width", "1.5");
+      svg.appendChild(dot);
+    });
+  }
+  enhanceSparklines();
+
   function updateLineRange(count) {
     const chart = document.querySelector('[data-admin-chart="line"]');
     if (!chart) return;
+    const svg = chart.querySelector("svg");
+    const areasGroup = svg?.querySelector("[data-admin-chart-areas]");
+    const pointsGroup = svg?.querySelector("[data-admin-chart-points]");
+    if (areasGroup) areasGroup.innerHTML = "";
+    if (pointsGroup) pointsGroup.innerHTML = "";
+
     const allSeries = [...chart.querySelectorAll("path[data-chart-values]")].map((path) => ({
       path,
+      color: path.dataset.seriesColor || "primary",
       values: numberList(path.dataset.chartValues).slice(-count),
     }));
     const peak = Math.max(1, ...allSeries.flatMap((series) => series.values));
-    allSeries.forEach(({ path, values }) => {
-      const points = values.map((value, index) => {
+    const svgNs = "http://www.w3.org/2000/svg";
+
+    allSeries.forEach(({ path, color, values }) => {
+      const coords = values.map((value, index) => {
         const x = 18 + index * 684 / Math.max(1, values.length - 1);
         const y = 206 - value / peak * 174;
-        return `${x.toFixed(1)},${y.toFixed(1)}`;
+        return [x, y];
       });
-      path.setAttribute("d", `M${points.join(" L")}`);
+      const lineD = smoothPath(coords);
+      path.setAttribute("d", lineD);
+
+      if (areasGroup && coords.length) {
+        const area = document.createElementNS(svgNs, "path");
+        const firstX = coords[0][0].toFixed(1);
+        const lastX = coords[coords.length - 1][0].toFixed(1);
+        area.setAttribute("d", `${lineD} L${lastX},206 L${firstX},206 Z`);
+        area.setAttribute("fill", `url(#admin-area-${color})`);
+        areasGroup.appendChild(area);
+      }
+
+      if (pointsGroup) {
+        coords.forEach(([x, y]) => {
+          const dot = document.createElementNS(svgNs, "circle");
+          dot.setAttribute("cx", x.toFixed(1));
+          dot.setAttribute("cy", y.toFixed(1));
+          dot.setAttribute("r", "4");
+          dot.setAttribute("class", `chart-point ${color}`);
+          pointsGroup.appendChild(dot);
+        });
+      }
     });
     const firstVisibleIndex = 12 - count;
     const labels = chart.parentElement.querySelectorAll(".admin-chart-months [data-month-index]");

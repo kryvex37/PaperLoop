@@ -33,22 +33,44 @@
       <article class="admin-panel admin-line-panel">
         <header class="admin-panel-heading">
           <div><span class="admin-panel-overline">VOLUME OVERVIEW</span><h2>Collections & listings</h2><p>Monthly records over the selected period</p></div>
-          <div class="admin-chart-legend">
-            {% for line in admin_dashboard.chart_lines %}<span><i class="chart-dot {{ line.color }}"></i>{{ line.name }}</span>{% endfor %}
+          <div class="admin-panel-header-right">
+            {% if admin_dashboard.can_listings %}<a class="admin-panel-link" href="{% url 'admin:accounts_paperlisting_changelist' %}">View Details <span aria-hidden="true">→</span></a>{% endif %}
+            <div class="admin-chart-legend">
+              {% for line in admin_dashboard.chart_lines %}<span><i class="chart-dot {{ line.color }}"></i>{{ line.name }}</span>{% endfor %}
+            </div>
           </div>
         </header>
         <label class="admin-period-control">Period <select data-admin-range="line" aria-label="Collection and listing chart period"><option value="6" selected>Last 6 months</option><option value="12">Last 12 months</option></select></label>
         <div class="admin-line-chart" data-admin-chart="line">
           <svg viewBox="0 0 720 240" preserveAspectRatio="none" role="img" aria-label="Monthly collections, listings, and transactions line chart">
+            <defs>
+              <linearGradient id="admin-area-primary" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="var(--admin-chart-1)" stop-opacity="0.28"></stop>
+                <stop offset="100%" stop-color="var(--admin-chart-1)" stop-opacity="0.01"></stop>
+              </linearGradient>
+              <linearGradient id="admin-area-secondary" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="var(--admin-chart-2)" stop-opacity="0.20"></stop>
+                <stop offset="100%" stop-color="var(--admin-chart-2)" stop-opacity="0.01"></stop>
+              </linearGradient>
+              <linearGradient id="admin-area-tertiary" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="var(--admin-chart-3)" stop-opacity="0.18"></stop>
+                <stop offset="100%" stop-color="var(--admin-chart-3)" stop-opacity="0.01"></stop>
+              </linearGradient>
+            </defs>
             <line x1="18" y1="32" x2="702" y2="32" class="chart-grid-line"></line><line x1="18" y1="88" x2="702" y2="88" class="chart-grid-line"></line><line x1="18" y1="145" x2="702" y2="145" class="chart-grid-line"></line><line x1="18" y1="206" x2="702" y2="206" class="chart-grid-line"></line>
-            {% for line in admin_dashboard.chart_lines %}<path d="{{ line.path }}" data-chart-values="{{ line.values }}" class="chart-series {{ line.color }}" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path>{% endfor %}
+            <g data-admin-chart-areas></g>
+            {% for line in admin_dashboard.chart_lines %}<path d="{{ line.path }}" data-chart-values="{{ line.values }}" data-series-color="{{ line.color }}" class="chart-series {{ line.color }}" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path>{% endfor %}
+            <g data-admin-chart-points></g>
           </svg>
         </div>
         <div class="admin-chart-months">{% for month in admin_dashboard.months %}<span data-month-index="{{ month.index }}">{{ month.month }}</span>{% endfor %}</div>
       </article>
 
       <article class="admin-panel admin-activity-panel">
-        <header class="admin-panel-heading"><div><span class="admin-panel-overline">PLATFORM ACTIVITY</span><h2>Monthly activity</h2><p>Collection and transaction volume</p></div></header>
+        <header class="admin-panel-heading">
+          <div><span class="admin-panel-overline">PLATFORM ACTIVITY</span><h2>Monthly activity</h2><p>Collection and transaction volume</p></div>
+          {% if admin_dashboard.can_collections %}<a class="admin-panel-link" href="{% url 'admin:accounts_collection_changelist' %}">View Details <span aria-hidden="true">→</span></a>{% endif %}
+        </header>
         <label class="admin-period-control">Period <select data-admin-range="activity" aria-label="Monthly activity chart period"><option value="6" selected>Last 6 months</option><option value="12">Last 12 months</option></select></label>
         <div class="admin-activity-summary">
           <div><strong data-admin-total="collections" data-values="{{ admin_dashboard.activity_collection_values }}">{{ admin_dashboard.activity_collection_total }}</strong><span>Collections</span></div>
@@ -79,8 +101,10 @@
       <article class="admin-panel admin-waste-panel">
         <header class="admin-panel-heading"><div><span class="admin-panel-overline">RECORDED WASTE</span><h2>Paper breakdown</h2></div></header>
         {% if admin_dashboard.waste_breakdown %}
-          <div class="admin-donut-wrap"><div class="admin-donut" style="background: {{ admin_dashboard.donut_style }}"><div><strong>{{ admin_dashboard.waste_total }}</strong><span>kg total</span></div></div></div>
-          <ul class="admin-waste-legend">{% for item in admin_dashboard.waste_breakdown %}<li><span><i class="chart-dot {{ item.color }}"></i>{{ item.label }}</span><strong>{{ item.percent }}%</strong></li>{% endfor %}</ul>
+          <div class="admin-donut-layout">
+            <div class="admin-donut-wrap"><div class="admin-donut" style="background: {{ admin_dashboard.donut_style }}"><div><strong>{{ admin_dashboard.waste_total }}</strong><span>kg total</span></div></div></div>
+            <ul class="admin-waste-legend">{% for item in admin_dashboard.waste_breakdown %}<li><span><i class="chart-dot {{ item.color }}"></i>{{ item.label }}</span><strong>{{ item.percent }}%</strong></li>{% endfor %}</ul>
+          </div>
         {% else %}<p class="admin-panel-empty">No waste records have been recorded yet.</p>{% endif %}
       </article>
     </section>
