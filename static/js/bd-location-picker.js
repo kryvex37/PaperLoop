@@ -104,6 +104,7 @@
 
     // --- Shared 2D / 3D map surface ---
     let map = null;
+    let map2dGoogle = null;
     let marker = null;
     let map3d = null;
     let marker3d = null;
@@ -152,6 +153,7 @@
         mapContainer.hidden = isEarth;
         earth.hidden = !isEarth;
         if (isEarth) initMapLibre(earth);
+        else if (map2dGoogle && window.google && window.google.maps) setTimeout(() => window.google.maps.event.trigger(map2dGoogle, "resize"), 0);
         else if (map) setTimeout(() => map.invalidateSize(), 0);
       });
       toolbar.querySelectorAll("[data-camera]").forEach((button) => button.addEventListener("click", () => {
@@ -310,6 +312,79 @@
           map3d.addLayer({ id: `${sourceId}-line`, type: "line", source: sourceId, paint: { "line-color": "#27a65a", "line-width": 4 } });
         });
       } catch (_) { /* Invalid optional display data should not stop the map. */ }
+    }
+
+    function googleMapStylesForTheme() {
+      const theme = document.documentElement.dataset.theme || "";
+      if (theme !== "dark" && theme !== "forest") return null;
+      const forest = theme === "forest";
+      const base = forest ? "#0f2b1e" : "#212121";
+      const water = forest ? "#071a11" : "#000000";
+      const road = forest ? "#1d4630" : "#2c2c2c";
+      const roadStroke = forest ? "#0b2417" : "#1f1f1f";
+      const park = forest ? "#123524" : "#181818";
+      return [
+        { elementType: "geometry", stylers: [{ color: base }] },
+        { elementType: "labels.icon", stylers: [{ visibility: "off" }] },
+        { elementType: "labels.text.fill", stylers: [{ color: "#9db3a8" }] },
+        { elementType: "labels.text.stroke", stylers: [{ color: base }] },
+        { featureType: "administrative", elementType: "geometry", stylers: [{ color: "#8a9a90" }] },
+        { featureType: "administrative.country", elementType: "labels.text.fill", stylers: [{ color: "#b9c6be" }] },
+        { featureType: "administrative.locality", elementType: "labels.text.fill", stylers: [{ color: "#d7e2da" }] },
+        { featureType: "poi", elementType: "labels.text.fill", stylers: [{ color: "#8fa398" }] },
+        { featureType: "poi.park", elementType: "geometry", stylers: [{ color: park }] },
+        { featureType: "poi.park", elementType: "labels.text.fill", stylers: [{ color: "#7fae8c" }] },
+        { featureType: "road", elementType: "geometry.fill", stylers: [{ color: road }] },
+        { featureType: "road", elementType: "geometry.stroke", stylers: [{ color: roadStroke }] },
+        { featureType: "road", elementType: "labels.text.fill", stylers: [{ color: "#a9bab0" }] },
+        { featureType: "road.arterial", elementType: "geometry", stylers: [{ color: forest ? "#26573c" : "#373737" }] },
+        { featureType: "road.highway", elementType: "geometry", stylers: [{ color: forest ? "#2e6647" : "#3c3c3c" }] },
+        { featureType: "road.highway", elementType: "labels.text.fill", stylers: [{ color: "#e8d9ae" }] },
+        { featureType: "transit", elementType: "geometry.fill", stylers: [{ color: "#2c2c2c" }] },
+        { featureType: "water", elementType: "geometry", stylers: [{ color: water }] },
+        { featureType: "water", elementType: "labels.text.fill", stylers: [{ color: "#5f7a6c" }] },
+        { featureType: "water", elementType: "labels.text.stroke", stylers: [{ color: water }] },
+      ];
+    }
+
+    function initGoogleMap2d() {
+      if (!mapContainer || !window.google || !window.google.maps || !window.google.maps.Map || !root.dataset.googleMapsKey) return false;
+      try {
+        const points = JSON.parse(root.dataset.mapPoints || "[]")
+          .map((point) => ({ lat: Number(point.lat), lng: Number(point.lng), label: point.label || "Location" }))
+          .filter((point) => Number.isFinite(point.lat) && Number.isFinite(point.lng) && point.lat >= -90 && point.lat <= 90 && point.lng >= -180 && point.lng <= 180);
+        const single = points.length === 1 ? points[0] : null;
+        map2dGoogle = new window.google.maps.Map(mapContainer, {
+          center: single ? { lat: single.lat, lng: single.lng } : { lat: BD_DEFAULT_CENTER[0], lng: BD_DEFAULT_CENTER[1] },
+          zoom: single ? 14 : BD_DEFAULT_ZOOM,
+          styles: googleMapStylesForTheme(),
+          zoomControl: true,
+          mapTypeControl: false,
+          streetViewControl: false,
+          fullscreenControl: false,
+        });
+        const infoWindow = new window.google.maps.InfoWindow();
+        const bounds = new window.google.maps.LatLngBounds();
+        points.forEach((point) => {
+          const position = { lat: point.lat, lng: point.lng };
+          const facilityMarker = new window.google.maps.Marker({ position, map: map2dGoogle, title: point.label });
+          facilityMarker.addListener("click", () => {
+            infoWindow.setContent(`<div class="bd-google-info-window"><strong>${escapeHtml(point.label)}</strong></div>`);
+            infoWindow.open(map2dGoogle, facilityMarker);
+          });
+          bounds.extend(position);
+        });
+        if (points.length > 1) map2dGoogle.fitBounds(bounds);
+        if (window.MutationObserver) {
+          new window.MutationObserver(() => {
+            if (map2dGoogle) map2dGoogle.setOptions({ styles: googleMapStylesForTheme() });
+          }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+        }
+        return true;
+      } catch (_) {
+        map2dGoogle = null;
+        return false;
+      }
     }
 
     function initMapLibre(container) {
@@ -487,7 +562,8 @@
       showError("");
     }
 
-    if (mapContainer && window.L) {
+    const googleMapReady = initGoogleMap2d();
+    if (mapContainer && window.L && !googleMapReady) {
       const initialLat = latInput && latInput.value ? parseFloat(latInput.value) : NaN;
       const initialLon = lonInput && lonInput.value ? parseFloat(lonInput.value) : NaN;
       const hasInitialCoords = Number.isFinite(initialLat) && Number.isFinite(initialLon);
@@ -498,10 +574,55 @@
         scrollWheelZoom: false,
       });
 
-      window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      const tileAttribution = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>';
+      const cartoStyleForTheme = () => {
+        const theme = document.documentElement.dataset.theme || "";
+        return theme === "dark" || theme === "forest" ? "dark_all" : "light_all";
+      };
+      const cartoTileUrl = (style) => `https://{s}.basemaps.cartocdn.com/${style}/{z}/{x}/{y}{r}.png?key=cb1_5oqy_1_c50cd1f75755952ca0feec63`;
+      const fallbackTileUrl = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+      let tileLayer = null;
+      let tileErrorCount = 0;
+      let usingFallbackTiles = false;
+      const handleTileError = (event) => {
+        const tile = event && event.tile;
+        if (tile && tile.tagName === "IMG") {
+          tile.removeAttribute("src");
+          tile.style.display = "none";
+        }
+        tileErrorCount += 1;
+        if (!usingFallbackTiles && tileErrorCount >= 4) {
+          usingFallbackTiles = true;
+          tileErrorCount = 0;
+          if (tileLayer) tileLayer.setUrl(fallbackTileUrl);
+        }
+      };
+      const attachTileLayer = (layer) => {
+        layer.on("tilecreate", (event) => {
+          const tile = event.tile;
+          if (tile && tile.tagName === "IMG") {
+            tile.alt = "";
+            tile.referrerPolicy = "strict-origin-when-cross-origin";
+            tile.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+          }
+        });
+        layer.on("tileerror", handleTileError);
+        layer.on("load", () => { tileErrorCount = 0; });
+      };
+      tileLayer = window.L.tileLayer(cartoTileUrl(cartoStyleForTheme()), {
         maxZoom: 19,
-        attribution: "&copy; OpenStreetMap contributors",
+        subdomains: "abcd",
+        attribution: tileAttribution,
+        referrerPolicy: "strict-origin-when-cross-origin",
       }).addTo(map);
+      attachTileLayer(tileLayer);
+      if (window.MutationObserver) {
+        new window.MutationObserver(() => {
+          if (!tileLayer || usingFallbackTiles) return;
+          const nextUrl = cartoTileUrl(cartoStyleForTheme());
+          if (tileLayer._url !== nextUrl) tileLayer.setUrl(nextUrl);
+        }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+      }
 
       if (displayMode) {
         try {

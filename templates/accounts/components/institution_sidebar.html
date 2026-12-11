@@ -1,1 +1,40 @@
+{% load static %}
+{% if user.role == 'institution' %}
+<nav class="sticky paperloop-admin-sidebar institution-sidebar workspace-shared-sidebar" id="nav-sidebar" aria-label="Institution navigation" aria-expanded="true">
+  <div class="paperloop-admin-sidebar-brand">
+    <a href="{% url 'accounts:institution_dashboard' %}">
+      <img class="brand-logo-image paperloop-sidebar-logo" src="{% static 'img/paperloop-logo.webp' %}" alt="" width="40" height="40">
+      <span><strong>PaperLoop</strong><small>INSTITUTION WORKSPACE</small></span>
+    </a>
+  </div>
+  <div class="paperloop-admin-sidebar-scroll">
+    <div class="paperloop-admin-nav-label">MAIN MENUS</div>
+    <div class="paperloop-admin-quicknav" aria-label="Main navigation">
+      <a href="{% url 'accounts:institution_dashboard' %}" class="tone-blue {% if active_nav == 'dashboard' or request.resolver_match and request.resolver_match.url_name == 'institution_dashboard' %}is-active{% endif %}"{% if active_nav == 'dashboard' or request.resolver_match and request.resolver_match.url_name == 'institution_dashboard' %} aria-current="page"{% endif %}><svg class="pl-icon" aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-layout-dashboard"></use></svg><span>Dashboard</span></a>
+      <a href="{% url 'marketplace_feed' %}" class="tone-emerald {% if active_nav == 'marketplace' or request.resolver_match and request.resolver_match.url_name == 'marketplace_feed' or request.resolver_match and request.resolver_match.url_name == 'marketplace_detail' %}is-active{% endif %}"{% if active_nav == 'marketplace' or request.resolver_match and request.resolver_match.url_name == 'marketplace_feed' or request.resolver_match and request.resolver_match.url_name == 'marketplace_detail' %} aria-current="page"{% endif %}><svg class="pl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/><path d="M9 20v-5h6v5"/></svg><span>Marketplace</span></a>
+      <a href="{% url 'chat_workspace' %}" class="tone-violet {% if active_nav == 'chat' or request.resolver_match and request.resolver_match.url_name == 'chat_workspace' or request.resolver_match and request.resolver_match.url_name == 'chat_thread' %}is-active{% endif %}"{% if active_nav == 'chat' or request.resolver_match and request.resolver_match.url_name == 'chat_workspace' or request.resolver_match and request.resolver_match.url_name == 'chat_thread' %} aria-current="page"{% endif %}><svg class="pl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2-2z"/></svg><span>Chat</span></a>
+    </div>
+
+    <div class="paperloop-admin-nav-label">OPERATIONS</div>
+    <div class="paperloop-admin-quicknav" aria-label="Institution operations navigation">
+      <a href="{% url 'accounts:institution_dashboard' %}#my-listings" class="tone-teal {% if active_nav == 'listings' %}is-active{% endif %}"{% if active_nav == 'listings' %} aria-current="page"{% endif %}><svg class="pl-icon" aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-list"></use></svg><span>Paper Listings</span></a>
+      <a href="{% url 'accounts:listing_create' %}" class="tone-emerald {% if active_nav == 'create_listing' or request.resolver_match and request.resolver_match.url_name == 'listing_create' %}is-active{% endif %}"{% if active_nav == 'create_listing' or request.resolver_match and request.resolver_match.url_name == 'listing_create' %} aria-current="page"{% endif %}><svg class="pl-icon" aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-plus"></use></svg><span>+ Create a Listing</span></a>
+      <a href="{% url 'accounts:partner_directory' %}" class="tone-amber {% if active_nav == 'partners' or request.resolver_match and request.resolver_match.url_name == 'partner_directory' or request.resolver_match and request.resolver_match.url_name == 'partner_public_detail' %}is-active{% endif %}"{% if active_nav == 'partners' or request.resolver_match and request.resolver_match.url_name == 'partner_directory' or request.resolver_match and request.resolver_match.url_name == 'partner_public_detail' %} aria-current="page"{% endif %}><svg class="pl-icon" aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-search"></use></svg><span>Recycler Discovery</span></a>
+      <a href="{% url 'accounts:institution_dashboard' %}#my-listings" class="tone-violet {% if active_nav == 'recommendations' %}is-active{% endif %}"{% if active_nav == 'recommendations' %} aria-current="page"{% endif %}><svg class="pl-icon" aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-sparkles"></use></svg><span>AI Recommendations</span></a>
+      <a href="{% url 'accounts:bulk_aggregation' %}" class="tone-amber {% if active_nav == 'bulk' or request.resolver_match and request.resolver_match.url_name == 'bulk_aggregation' %}is-active{% endif %}"{% if active_nav == 'bulk' or request.resolver_match and request.resolver_match.url_name == 'bulk_aggregation' %} aria-current="page"{% endif %}><svg class="pl-icon" aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-boxes"></use></svg><span>Bulk Pickup Planning</span></a>
+      <a href="{% url 'accounts:institution_dashboard' %}#collection-requests" class="tone-blue {% if active_nav == 'collections' %}is-active{% endif %}"{% if active_nav == 'collections' %} aria-current="page"{% endif %}><svg class="pl-icon" aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-clipboard-list"></use></svg><span>Collection Requests</span></a>
+      <a href="{% url 'accounts:institution_dashboard' %}#collection-requests" class="tone-teal {% if active_nav == 'tracking' %}is-active{% endif %}"{% if active_nav == 'tracking' %} aria-current="page"{% endif %}><svg class="pl-icon" aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-clock-3"></use></svg><span>Collection Tracking</span></a>
+      <a href="{% url 'accounts:transaction_history' %}" class="tone-blue {% if active_nav == 'transactions' or request.resolver_match and request.resolver_match.url_name == 'transaction_history' %}is-active{% endif %}"{% if active_nav == 'transactions' or request.resolver_match and request.resolver_match.url_name == 'transaction_history' %} aria-current="page"{% endif %}><svg class="pl-icon" aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-receipt-text"></use></svg><span>Transactions</span></a>
+      <a href="{% url 'accounts:transaction_history' %}#impact-reports" class="tone-emerald {% if active_nav == 'impact' %}is-active{% endif %}"{% if active_nav == 'impact' %} aria-current="page"{% endif %}><svg class="pl-icon" aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-leaf"></use></svg><span>Impact Reports</span></a>
+    </div>
+
+    <div class="paperloop-admin-nav-label">ACCOUNT</div>
+    <div class="paperloop-admin-quicknav" aria-label="Institution account navigation">
+      <a href="{% url 'accounts:institution_profile' %}" class="tone-indigo {% if active_nav == 'profile' or request.resolver_match and request.resolver_match.url_name == 'institution_profile' %}is-active{% endif %}"{% if active_nav == 'profile' or request.resolver_match and request.resolver_match.url_name == 'institution_profile' %} aria-current="page"{% endif %}><svg class="pl-icon" aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-settings"></use></svg><span>Settings</span></a>
+    </div>
+  </div>
+  <div class="paperloop-admin-sidebar-meta">PaperLoop · Dhaka, Bangladesh</div>
+</nav>
+{% else %}
 {% include "accounts/components/workspace_sidebar.html" %}
+{% endif %}

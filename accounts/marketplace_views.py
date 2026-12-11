@@ -260,7 +260,7 @@ def marketplace_detail(request, pk):
         and active_collection is None
     )
     is_owner = (
-        request.user.role == UserRole.INSTITUTION
+        request.user.role == UserRole.EDUCATIONAL_INSTITUTION
         and listing.institution.user_id == request.user.id
     )
 

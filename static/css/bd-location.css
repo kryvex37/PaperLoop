@@ -203,7 +203,34 @@
 }
 
 .bd-map-box .leaflet-tile-pane {
-  filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(90%);
+  filter: none;
+}
+
+.bd-map-box img.leaflet-tile {
+  background: transparent;
+}
+
+.bd-map-box .leaflet-control-attribution {
+  background: color-mix(in srgb, var(--bd-map-surface, #fff) 85%, transparent);
+  color: var(--bd-map-text, #17251c);
+  font-size: 9px;
+  line-height: 1.35;
+  padding: 2px 6px;
+}
+
+.bd-map-box .leaflet-control-attribution a {
+  color: var(--bd-map-accent, #15803d);
+}
+
+.bd-map-box .leaflet-bar a {
+  background: var(--bd-map-surface, #fff);
+  color: var(--bd-map-text, #17251c);
+  border-color: var(--bd-map-border, #d4e2d8);
+}
+
+.bd-map-box .leaflet-bar a:hover {
+  background: var(--bd-map-surface, #fff);
+  color: var(--bd-map-accent, #15803d);
 }
 
 .bd-location-summary {
@@ -302,6 +329,13 @@
 .bd-maplibre-pin--facility, .bd-maplibre-pin--campus { cursor: pointer; }
 .bd-map-box[hidden], .bd-map-box--earth[hidden] { display: none !important; }
 .bd-map-box--compact { height: 230px; }
+.bd-google-info-window {
+  color: #17251c;
+  font-size: .82rem;
+  line-height: 1.35;
+  padding: 2px 4px;
+}
+
 .bd-route-badge-icon { width: auto !important; height: auto !important; border: 0 !important; background: transparent !important; }
 .bd-route-badge { display: inline-block; max-width: 190px; padding: .3rem .58rem; border: 1px solid rgb(255 255 255 / .8); border-radius: 999px; background: #146b38; color: #fff; box-shadow: 0 3px 12px rgb(0 0 0 / .24); font-size: .72rem; font-weight: 800; line-height: 1.2; white-space: nowrap; }
 html[data-theme="dark"] .bd-map-toggle, html[data-theme="dark"] .bd-map-camera-controls { background: #121a15; }

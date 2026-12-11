@@ -1,6 +1,7 @@
 from decimal import Decimal
 import json
 
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db import IntegrityError, transaction
@@ -411,6 +412,7 @@ def partner_directory(request):
         "partners": partners,
         "paper_category_choices": PaperListing.PaperCategory.choices,
         "map_points_json": json.dumps(map_points),
+        "google_maps_api_key": settings.GOOGLE_MAPS_API_KEY,
     })
 
 
