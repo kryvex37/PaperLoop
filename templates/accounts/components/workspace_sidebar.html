@@ -1,0 +1,56 @@
+{% load static %}
+<nav class="sticky paperloop-admin-sidebar institution-sidebar recycler-sidebar workspace-shared-sidebar" id="nav-sidebar" aria-label="PaperLoop administration" aria-expanded="true">
+  <div class="paperloop-admin-sidebar-brand">
+    <a href="{% url 'admin:index' %}">
+      <img class="brand-logo-image paperloop-sidebar-logo" src="{% static 'img/paperloop-logo.webp' %}" alt="" width="40" height="40">
+      <span><strong>PaperLoop</strong><small>ADMIN WORKSPACE</small></span>
+    </a>
+  </div>
+  <div class="paperloop-admin-sidebar-scroll">
+    <div class="paperloop-admin-nav-label">MAIN MENUS</div>
+    <div class="paperloop-admin-quicknav" aria-label="Main navigation">
+      <a href="{% url 'admin:index' %}" class="tone-blue {% if request.resolver_match and request.resolver_match.url_name == 'index' %}is-active{% endif %}"{% if request.resolver_match and request.resolver_match.url_name == 'index' %} aria-current="page"{% endif %}><svg class="pl-icon" aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-layout-dashboard"></use></svg><span>Dashboard</span></a>
+      <a href="{% url 'marketplace_feed' %}" class="tone-emerald {% if request.resolver_match and request.resolver_match.url_name == 'marketplace_feed' or request.resolver_match and request.resolver_match.url_name == 'marketplace_detail' %}is-active{% endif %}"{% if request.resolver_match and request.resolver_match.url_name == 'marketplace_feed' or request.resolver_match and request.resolver_match.url_name == 'marketplace_detail' %} aria-current="page"{% endif %}><svg class="pl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/><path d="M9 20v-5h6v5"/></svg><span>Marketplace</span></a>
+      <a href="{% url 'chat_workspace' %}" class="tone-violet {% if request.resolver_match and request.resolver_match.url_name == 'chat_workspace' or request.resolver_match and request.resolver_match.url_name == 'chat_thread' %}is-active{% endif %}"{% if request.resolver_match and request.resolver_match.url_name == 'chat_workspace' or request.resolver_match and request.resolver_match.url_name == 'chat_thread' %} aria-current="page"{% endif %}><svg class="pl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2-2z"/></svg><span>Chat</span></a>
+      <a href="{% url 'admin:accounts_educationalinstitution_changelist' %}" class="tone-amber {% if '/admin/accounts/educationalinstitution/' in request.path %}is-active{% endif %}"{% if '/admin/accounts/educationalinstitution/' in request.path %} aria-current="page"{% endif %}><svg class="pl-icon" aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-school"></use></svg><span>Institution directory</span></a>
+      <a href="{% url 'admin:accounts_recyclingprofile_changelist' %}" class="tone-teal {% if '/admin/accounts/recyclingprofile/' in request.path %}is-active{% endif %}"{% if '/admin/accounts/recyclingprofile/' in request.path %} aria-current="page"{% endif %}><svg class="pl-icon" aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-recycle"></use></svg><span>Recycler partners</span></a>
+    </div>
+
+    <div class="paperloop-admin-nav-label">MANAGEMENT</div>
+    <details class="paperloop-admin-model-group" open>
+      <summary class="paperloop-admin-group-title"><svg class="pl-icon paperloop-admin-group-icon" aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-list"></use></svg><span>Accounts and access</span></summary>
+      <table><tbody>
+        <tr class="{% if '/admin/accounts/collection/' in request.path %}current-model{% endif %}">
+          <th scope="row"><a href="{% url 'admin:accounts_collection_changelist' %}"{% if '/admin/accounts/collection/' in request.path %} aria-current="page"{% endif %}><span class="paperloop-model-label"><svg class="pl-icon paperloop-model-icon tone-teal" aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-truck"></use></svg><span>Collections</span></span></a></th>
+        </tr>
+        <tr class="{% if '/admin/accounts/educationalinstitution/' in request.path %}current-model{% endif %}">
+          <th scope="row"><a href="{% url 'admin:accounts_educationalinstitution_changelist' %}"{% if '/admin/accounts/educationalinstitution/' in request.path %} aria-current="page"{% endif %}><span class="paperloop-model-label"><svg class="pl-icon paperloop-model-icon tone-amber" aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-school"></use></svg><span>Educational institutions</span></span></a></th>
+        </tr>
+        <tr class="{% if '/admin/accounts/paperlisting/' in request.path %}current-model{% endif %}">
+          <th scope="row"><a href="{% url 'admin:accounts_paperlisting_changelist' %}"{% if '/admin/accounts/paperlisting/' in request.path %} aria-current="page"{% endif %}><span class="paperloop-model-label"><svg class="pl-icon paperloop-model-icon tone-violet" aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-clipboard-list"></use></svg><span>Paper listings</span></span></a></th>
+        </tr>
+        <tr class="{% if '/admin/accounts/recyclingprofile/' in request.path %}current-model{% endif %}">
+          <th scope="row"><a href="{% url 'admin:accounts_recyclingprofile_changelist' %}"{% if '/admin/accounts/recyclingprofile/' in request.path %} aria-current="page"{% endif %}><span class="paperloop-model-label"><svg class="pl-icon paperloop-model-icon tone-emerald" aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-recycle"></use></svg><span>Recycling profiles</span></span></a></th>
+        </tr>
+        <tr class="{% if '/admin/accounts/transaction/' in request.path %}current-model{% endif %}">
+          <th scope="row"><a href="{% url 'admin:accounts_transaction_changelist' %}"{% if '/admin/accounts/transaction/' in request.path %} aria-current="page"{% endif %}><span class="paperloop-model-label"><svg class="pl-icon paperloop-model-icon tone-blue" aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-receipt-text"></use></svg><span>Transactions</span></span></a></th>
+        </tr>
+        <tr class="{% if '/admin/accounts/user/' in request.path %}current-model{% endif %}">
+          <th scope="row"><a href="{% url 'admin:accounts_user_changelist' %}"{% if '/admin/accounts/user/' in request.path %} aria-current="page"{% endif %}><span class="paperloop-model-label"><svg class="pl-icon paperloop-model-icon tone-indigo" aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-users-round"></use></svg><span>Users</span></span></a></th>
+        </tr>
+        <tr class="{% if '/admin/accounts/wasterecord/' in request.path %}current-model{% endif %}">
+          <th scope="row"><a href="{% url 'admin:accounts_wasterecord_changelist' %}"{% if '/admin/accounts/wasterecord/' in request.path %} aria-current="page"{% endif %}><span class="paperloop-model-label"><svg class="pl-icon paperloop-model-icon tone-amber" aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-boxes"></use></svg><span>Waste records</span></span></a></th>
+        </tr>
+      </tbody></table>
+    </details>
+    <details class="paperloop-admin-model-group" open>
+      <summary class="paperloop-admin-group-title"><svg class="pl-icon paperloop-admin-group-icon" aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-list"></use></svg><span>Authentication and Authorization</span></summary>
+      <table><tbody>
+        <tr class="{% if '/admin/auth/group/' in request.path %}current-model{% endif %}">
+          <th scope="row"><a href="{% url 'admin:auth_group_changelist' %}"{% if '/admin/auth/group/' in request.path %} aria-current="page"{% endif %}><span class="paperloop-model-label"><svg class="pl-icon paperloop-model-icon tone-indigo" aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-users"></use></svg><span>Groups</span></span></a></th>
+        </tr>
+      </tbody></table>
+    </details>
+  </div>
+  <div class="paperloop-admin-sidebar-meta">PaperLoop · Dhaka, Bangladesh</div>
+</nav>

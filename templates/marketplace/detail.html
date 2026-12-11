@@ -3,7 +3,7 @@
 
 {% block title %}{{ listing.display_title }} · Marketplace · PaperLoop{% endblock %}
 {% block extra_head %}
-  <link rel="stylesheet" href="{% static 'css/marketplace.css' %}?v=1">
+  <link rel="stylesheet" href="{% static 'css/marketplace.css' %}?v=2">
 {% endblock %}
 
 {% block topbar_workspace %}
@@ -14,7 +14,7 @@
 {% block body_class %}institution-body{% endblock %}
 
 {% block content %}
-<div class="container-fluid px-lg-4 py-4">
+<div class="container-fluid px-lg-4 py-4 pl-docked-page">
   <div class="row g-4">
     <!-- Role-aware Sidebar -->
     <div class="col-12 col-lg-3 col-xl-2">

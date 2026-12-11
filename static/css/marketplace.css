@@ -103,17 +103,28 @@
 .mp-search-btn {
   border: none;
   border-radius: 999px;
-  background: var(--accent-primary);
-  color: var(--color-button-text);
+  background-color: #15803D !important;
+  color: #FFFFFF !important;
+  opacity: 1;
   font-weight: 600;
   font-size: 0.9rem;
   padding: 0.55rem 1.25rem;
   cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.15s ease;
+  transition: background-color 0.2s ease, transform 0.15s ease, color 0.2s ease;
 }
 
 .mp-search-btn:hover {
-  background: var(--color-primary-hover);
+  background-color: #16A34A !important;
+  color: #FFFFFF !important;
+  opacity: 1;
+}
+
+.mp-search-btn:focus-visible {
+  background-color: #16A34A !important;
+  color: #FFFFFF !important;
+  opacity: 1;
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 2px;
 }
 
 /* Filter Toolbar */
@@ -156,9 +167,29 @@
 }
 
 .mp-pill.active {
-  background: var(--accent-primary);
-  color: var(--color-button-text);
-  border-color: var(--accent-primary);
+  background-color: #15803D !important;
+  color: #FFFFFF !important;
+  border-color: #14532D !important;
+  opacity: 1;
+}
+
+/* Beat generic theme link rules (body a:not(...) -> --color-link green-on-green). */
+html[data-theme] body .mp-pill.active:not([class*="btn"]):not([class*="button"]):not(.nav-cta):not(.footer-brand) {
+  background-color: #15803D !important;
+  color: #FFFFFF !important;
+  border-color: #14532D !important;
+  opacity: 1;
+}
+html[data-theme] body .mp-pill.active:not([class*="btn"]):not([class*="button"]):not(.nav-cta):not(.footer-brand):hover,
+html[data-theme] body .mp-pill.active:not([class*="btn"]):not([class*="button"]):not(.nav-cta):not(.footer-brand):focus-visible {
+  background-color: #16A34A !important;
+  color: #FFFFFF !important;
+  border-color: #14532D !important;
+  opacity: 1;
+}
+html[data-theme] body .mp-pill:not(.active):not([class*="btn"]):not([class*="button"]):not(.nav-cta):not(.footer-brand):hover {
+  color: var(--text-primary) !important;
+  opacity: 1;
 }
 
 .mp-controls {
@@ -412,18 +443,28 @@
   padding: 0.55rem 0.9rem;
   border-radius: 0.7rem;
   border: 1px solid transparent;
-  background: var(--accent-primary);
-  color: var(--color-button-text);
+  background-color: #15803D !important;
+  color: #FFFFFF !important;
+  opacity: 1;
   font-size: 0.86rem;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.18s ease;
+  transition: background-color 0.18s ease, color 0.18s ease;
 }
 
 .mp-btn-primary:hover {
-  background: var(--color-primary-hover);
-  color: var(--color-button-text);
+  background-color: #16A34A !important;
+  color: #FFFFFF !important;
+  opacity: 1;
+}
+
+.mp-btn-primary:focus-visible {
+  background-color: #16A34A !important;
+  color: #FFFFFF !important;
+  opacity: 1;
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 2px;
 }
 
 .mp-btn-secondary {
