@@ -13,6 +13,7 @@
     {% if has_permission %}
       <div class="paperloop-admin-topbar-actions">
         {% include "accounts/components/theme_switcher.html" with variant="dropdown" %}
+        <a class="topbar-notification" href="{% url 'admin:index' %}" aria-label="View updates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span>Updates</span></a>
         <div class="paperloop-admin-profile-menu">
           <button class="paperloop-admin-profile paperloop-admin-profile-topbar" type="button" aria-haspopup="menu" aria-expanded="false" data-profile-toggle>
             <span class="paperloop-admin-avatar" aria-hidden="true">{{ user.email|default:user.get_username|slice:":1"|upper }}</span>
@@ -83,9 +84,9 @@
   <link rel="preload" href="{% static 'fonts/manrope-latin-700.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{% static 'css/admin-brand.css' %}?v=5">
   <link rel="stylesheet" href="{% static 'css/paperloop-visual.css' %}?v=1">
-  <link rel="stylesheet" href="{% static 'css/paperloop-themes.css' %}?v=27">
+  <link rel="stylesheet" href="{% static 'css/paperloop-themes.css' %}?v=28">
   <link rel="stylesheet" href="{% static 'css/admin-dashboard.css' %}?v=3">
-  <link rel="stylesheet" href="{% static 'css/admin_neural.css' %}?v=18">
+  <link rel="stylesheet" href="{% static 'css/admin_neural.css' %}?v=19">
   <script>
     (() => { const key = "paperloop.theme"; const valid = ["light", "dark", "forest", "system"]; let saved = "system"; try { const value = localStorage.getItem(key); if (valid.includes(value)) saved = value; } catch (_) {} const dark = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)").matches : false; document.documentElement.dataset.themePreference = saved; document.documentElement.dataset.theme = saved === "system" ? (dark ? "dark" : "light") : saved; })();
   </script>

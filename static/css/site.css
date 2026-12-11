@@ -3644,7 +3644,9 @@ body {
 /* ---- 20. Marketplace/Chat: viewport-docked sidebar matching the Dashboard ---- */
 @media (min-width: 1025px) {
   body.institution-body .page-shell:has(> .pl-docked-page),
-  body.recycler-body .page-shell:has(> .pl-docked-page) {
+  body.recycler-body .page-shell:has(> .pl-docked-page),
+  body.institution-body .page-shell:has(#nav-sidebar),
+  body.recycler-body .page-shell:has(#nav-sidebar) {
     width: 100%;
     max-width: none;
     margin-inline: 0;
@@ -4178,3 +4180,9 @@ body:has(.pl-docked-page) .pl-clean-topbar {
     background: color-mix(in srgb, var(--color-primary) 12%, transparent);
   }
 }
+
+/* ---- 29. Clean topbar on every workspace page: same padding/alignment as Marketplace ---- */
+@media (min-width: 1025px) {
+  .pl-clean-topbar { padding-inline: clamp(18px, 3vw, 46px); }
+}
+.topbar-notification:focus-visible { outline: 3px solid var(--color-focus-ring, #2f7d4f); outline-offset: 2px; }

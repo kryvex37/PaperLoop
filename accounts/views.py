@@ -79,7 +79,7 @@ def dashboard(request):
     if request.user.role == UserRole.EDUCATIONAL_INSTITUTION:
         return redirect("accounts:institution_dashboard")
     if request.user.role == UserRole.RECYCLING_PARTNER:
-        return redirect("accounts:partner_dashboard")
+        return redirect("marketplace_feed")
     return render(request, "accounts/access_unavailable.html", status=403)
 
 
