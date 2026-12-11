@@ -1260,3 +1260,32 @@ html[data-theme] body :is(
   width: 100%;
   max-width: 100%;
 }
+
+/* ---- 32. Standardized Updates button: Appearance -> Updates -> Profile in Admin topbar ---- */
+.paperloop-admin-topbar-actions a.topbar-notification {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 13px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  color: var(--color-text-primary);
+  background: var(--color-section-bg);
+  font-size: .72rem;
+  font-weight: 700;
+  text-decoration: none;
+  flex: 0 0 auto;
+  transition: transform .18s ease, border-color .18s ease, background-color .18s ease, color .18s ease;
+}
+.paperloop-admin-topbar-actions a.topbar-notification svg { width: 17px; height: 17px; flex: 0 0 auto; }
+.paperloop-admin-topbar-actions a.topbar-notification:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  transform: translateY(-1px);
+}
+.paperloop-admin-topbar-actions a.topbar-notification:focus-visible { outline: 3px solid var(--color-focus-ring); outline-offset: 2px; }
+@media (max-width: 640px) {
+  .paperloop-admin-topbar-actions a.topbar-notification { padding-inline: 10px; }
+  .paperloop-admin-topbar-actions a.topbar-notification span { display: none; }
+}

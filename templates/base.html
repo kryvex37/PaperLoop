@@ -12,10 +12,10 @@
   <link rel="preload" href="{% static 'fonts/dm-sans-latin-400.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{% static 'fonts/manrope-latin-700.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-  <link rel="stylesheet" href="{% static 'css/site.css' %}?v=32">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}?v=35">
   <link rel="stylesheet" href="{% static 'css/paperloop-visual.css' %}?v=2">
-  <link rel="stylesheet" href="{% static 'css/paperloop-themes.css' %}?v=28">
-  <link rel="stylesheet" href="{% static 'css/admin_neural.css' %}?v=18">
+  <link rel="stylesheet" href="{% static 'css/paperloop-themes.css' %}?v=29">
+  <link rel="stylesheet" href="{% static 'css/admin_neural.css' %}?v=19">
   {% block extra_head %}{% endblock %}
 </head>
 <body class="{% block body_class %}{% endblock %}">
@@ -26,6 +26,7 @@
       </button>
       <nav id="institution-navigation" aria-label="Workspace account navigation">
         {% include "accounts/components/theme_switcher.html" with variant="dropdown" %}
+        <a class="topbar-notification" href="{% if user.role == 'institution' %}{% url 'accounts:institution_dashboard' %}#collection-requests{% elif user.role == 'partner' %}{% url 'accounts:partner_dashboard' %}#incoming-requests{% elif user.is_staff %}{% url 'admin:index' %}{% else %}{% url 'accounts:dashboard' %}{% endif %}" aria-label="View updates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span>Updates</span></a>
         <div class="topbar-clean-profile">
           <button class="topbar-clean-profile-toggle" type="button" aria-haspopup="menu" aria-expanded="false" data-clean-profile-toggle>
             <span class="user-avatar" aria-hidden="true">{{ user.organization_name|default:user.email|slice:":1"|upper }}</span>
@@ -62,33 +63,46 @@
       </script>
     </header>
   {% elif user.is_authenticated and user.role == 'institution' and user.verification_status == 'verified' or user.is_authenticated and user.role == 'partner' and user.verification_status == 'verified' %}
-    <header class="site-header institution-topbar">
-      <a class="logo-component topbar-brand" href="{% if user.role == 'institution' %}{% url 'accounts:institution_dashboard' %}{% else %}{% url 'accounts:partner_dashboard' %}{% endif %}" aria-label="PaperLoop workspace">
-        <img class="brand-logo-image" src="{% static 'img/paperloop-logo.webp' %}" alt="" width="40" height="40">
-        <span class="logo-text">PaperLoop</span>
-      </a>
-      <div class="topbar-context">
-        <span class="topbar-kicker">{% block topbar_workspace %}{% if user.role == 'partner' %}Recycler workspace{% else %}Institution workspace{% endif %}{% endblock %} <span aria-hidden="true">/</span> {% block topbar_section %}Operations{% endblock %}</span>
-        <span class="topbar-current">{% block topbar_title %}Campus operations{% endblock %}</span>
-      </div>
-      <button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="institution-navigation" data-mobile-nav-toggle>
-        <span class="mobile-nav-toggle-lines" aria-hidden="true"></span><span class="visually-hidden">Toggle navigation</span>
+    <header class="site-header institution-topbar pl-clean-topbar">
+      <button class="mobile-nav-toggle pl-clean-sidebar-toggle" type="button" aria-expanded="true" aria-controls="institution-navigation" data-mobile-nav-toggle>
+        <svg class="pl-icon" aria-hidden="true"><use href="{% static 'img/lucide-icons.svg' %}#icon-list"></use></svg><span class="mobile-nav-toggle-lines" aria-hidden="true"></span><span class="visually-hidden">Toggle sidebar</span>
       </button>
-      <nav id="institution-navigation" aria-label="Institution account navigation">
+      <nav id="institution-navigation" aria-label="Workspace account navigation">
         {% include "accounts/components/theme_switcher.html" with variant="dropdown" %}
-        <a class="topbar-notification" href="{% if user.role == 'institution' %}{% url 'accounts:institution_dashboard' %}#collection-requests{% else %}{% url 'accounts:partner_dashboard' %}#incoming-requests{% endif %}" aria-label="View collection updates"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Updates</span></a>
-        <a class="user-profile-menu topbar-profile" href="{% if user.role == 'institution' %}{% url 'accounts:institution_profile' %}{% else %}{% url 'accounts:partner_profile' %}{% endif %}" aria-label="Profile and settings">
-          <span class="user-avatar" aria-hidden="true">{{ user.organization_name|default:user.email|slice:":1"|upper }}</span>
-          <span class="nav-user">{{ user.organization_name|default:user.email }}</span>
-          <svg class="profile-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <form class="inline-form" method="post" action="{% url 'accounts:logout' %}">
-          {% csrf_token %}
-          <button class="link-button" type="submit">Sign out</button>
-        </form>
+        <a class="topbar-notification" href="{% if user.role == 'institution' %}{% url 'accounts:institution_dashboard' %}#collection-requests{% elif user.role == 'partner' %}{% url 'accounts:partner_dashboard' %}#incoming-requests{% elif user.is_staff %}{% url 'admin:index' %}{% else %}{% url 'accounts:dashboard' %}{% endif %}" aria-label="View updates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span>Updates</span></a>
+        <div class="topbar-clean-profile">
+          <button class="topbar-clean-profile-toggle" type="button" aria-haspopup="menu" aria-expanded="false" data-clean-profile-toggle>
+            <span class="user-avatar" aria-hidden="true">{{ user.organization_name|default:user.email|slice:":1"|upper }}</span>
+            <span class="topbar-clean-profile-copy"><strong>{{ user.get_short_name|default:user.organization_name|default:user.email }}</strong><small>{{ user.get_role_display|default:"Administrator" }}</small></span>
+            <svg class="profile-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="topbar-clean-profile-dropdown" role="menu" data-clean-profile-menu>
+            {% if user.is_staff %}<a role="menuitem" href="{% url 'admin:index' %}">Profile</a>{% if perms.accounts.change_user %}<a role="menuitem" href="{% url 'admin:accounts_user_change' user.pk %}">Edit profile</a>{% endif %}{% if user.has_usable_password %}<a role="menuitem" href="{% url 'admin:password_change' %}">Change password</a>{% endif %}{% elif user.role == 'institution' %}<a role="menuitem" href="{% url 'accounts:institution_dashboard' %}">Profile</a><a role="menuitem" href="{% url 'accounts:institution_profile' %}">Edit profile</a>{% elif user.role == 'partner' %}<a role="menuitem" href="{% url 'accounts:partner_dashboard' %}">Profile</a><a role="menuitem" href="{% url 'accounts:partner_profile' %}">Edit profile</a>{% endif %}
+            <a role="menuitem" href="{% url 'accounts:dashboard' %}">View site</a>
+            <form class="topbar-clean-logout" method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button type="submit" role="menuitem">Log out</button></form>
+          </div>
+        </div>
       </nav>
       <script>
-        (() => { const t = document.querySelector('.institution-topbar .mobile-nav-toggle[data-mobile-nav-toggle]'); if (!t) return; t.addEventListener('click', () => { if (window.matchMedia('(min-width: 1025px)').matches) { const collapsed = document.body.classList.toggle('pl-sidebar-collapsed'); t.setAttribute('aria-expanded', String(!collapsed)); } }); })();
+        (() => {
+          const wrap = document.querySelector('.topbar-clean-profile');
+          const toggle = wrap ? wrap.querySelector('[data-clean-profile-toggle]') : null;
+          if (wrap && toggle) {
+            const close = () => { wrap.classList.remove('is-open'); toggle.setAttribute('aria-expanded', 'false'); };
+            toggle.addEventListener('click', (event) => { event.stopPropagation(); const open = wrap.classList.toggle('is-open'); toggle.setAttribute('aria-expanded', String(open)); });
+            document.addEventListener('click', (event) => { if (!wrap.contains(event.target)) close(); });
+            document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && wrap.contains(event.target)) { close(); toggle.focus(); } });
+          }
+          const sidebarToggle = document.querySelector('.pl-clean-sidebar-toggle');
+          if (sidebarToggle) {
+            sidebarToggle.addEventListener('click', () => {
+              if (window.matchMedia('(min-width: 1025px)').matches) {
+                const collapsed = document.body.classList.toggle('pl-sidebar-collapsed');
+                sidebarToggle.setAttribute('aria-expanded', String(!collapsed));
+              }
+            });
+          }
+        })();
       </script>
     </header>
   {% else %}

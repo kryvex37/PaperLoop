@@ -68,7 +68,7 @@
   --pl-site-footer-text: #111827;
   --pl-site-footer-link: #1F2937;
   --pl-site-footer-link-hover: #14532D;
-  --pl-site-footer-muted: #475E54;
+  --pl-site-footer-muted: #3D5247;
   --pl-site-footer-title: #14532D;
   --pl-site-footer-border: #DCE5DD;
   --paperloop-background: var(--bg-canvas);
@@ -186,7 +186,7 @@ html[data-theme="dark"] {
   --pl-site-footer-text: #F9FAFB;
   --pl-site-footer-link: #E5E7EB;
   --pl-site-footer-link-hover: #4ADE80;
-  --pl-site-footer-muted: #9CA3AF;
+  --pl-site-footer-muted: #B4BCC6;
   --pl-site-footer-title: #4ADE80;
   --pl-site-footer-border: rgba(255, 255, 255, 0.14);
   --paperloop-background: var(--bg-canvas);
@@ -265,7 +265,7 @@ html[data-theme="forest"] {
   --pl-site-footer-text: #F9FAFB;
   --pl-site-footer-link: #C5DCCB;
   --pl-site-footer-link-hover: #4ADE80;
-  --pl-site-footer-muted: #A3B3AC;
+  --pl-site-footer-muted: #B7C9BE;
   --pl-site-footer-title: #4ADE80;
   --pl-site-footer-border: rgba(255, 255, 255, 0.14);
   --paperloop-background: var(--bg-canvas);
@@ -326,7 +326,7 @@ html[data-theme="forest"] {
     --pl-site-footer-text: #F9FAFB;
     --pl-site-footer-link: #E5E7EB;
     --pl-site-footer-link-hover: #4ADE80;
-    --pl-site-footer-muted: #9CA3AF;
+    --pl-site-footer-muted: #B4BCC6;
     --pl-site-footer-title: #4ADE80;
     --pl-site-footer-border: rgba(255, 255, 255, 0.14);
   }
@@ -339,7 +339,7 @@ html[data-theme="forest"] {
     --pl-site-footer-text: #111827;
     --pl-site-footer-link: #1F2937;
     --pl-site-footer-link-hover: #14532D;
-    --pl-site-footer-muted: #475E54;
+    --pl-site-footer-muted: #3D5247;
     --pl-site-footer-title: #14532D;
     --pl-site-footer-border: #DCE5DD;
   }
@@ -602,6 +602,9 @@ html[data-theme] body .site-footer :is(.footer-brand span, .footer-bottom span, 
 html[data-theme] body .site-footer :is(.footer-main > p, .footer-column p) { color: var(--pl-site-footer-muted) !important; }
 html[data-theme] body .site-footer .footer-column-title { color: var(--pl-site-footer-title) !important; }
 html[data-theme] body .site-footer .footer-column { color: var(--pl-site-footer-muted) !important; }
+html[data-theme] body .site-footer .footer-inner .footer-column-title { color: var(--pl-site-footer-title) !important; opacity: 1; }
+html[data-theme] body .site-footer .footer-inner :is(.footer-main > p, .footer-column p) { color: var(--pl-site-footer-muted) !important; opacity: 1; }
+html[data-theme] body .site-footer :is(.footer-bottom, .footer-brand, .footer-column a) { opacity: 1; }
 html[data-theme] :is(.card,.card-saas,.pl-card,.stat-card,.modal-content,.dropdown-menu,.table,.accordion-item) { box-shadow: 0 10px 26px var(--color-shadow); }
 
 /* Hero surfaces keep their editorial composition but follow the active theme palette. */
