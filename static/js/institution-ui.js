@@ -161,6 +161,14 @@
     const navigation = document.getElementById(toggle.getAttribute("aria-controls"));
 
     const setOpen = (open) => {
+      if (window.matchMedia("(min-width: 1025px)").matches) {
+        if (navigation) navigation.classList.remove("is-open");
+        if (workspaceSidebar) {
+          workspaceSidebar.classList.remove("is-drawer-open");
+          sidebarBackdrop.classList.remove("is-active");
+        }
+        return;
+      }
       toggle.setAttribute("aria-expanded", String(open));
       if (navigation) navigation.classList.toggle("is-open", open);
       if (workspaceSidebar) {
@@ -191,11 +199,50 @@
     });
 
     window.addEventListener("resize", () => {
-      if (window.matchMedia("(min-width: 992px)").matches) {
+      if (window.matchMedia("(min-width: 1025px)").matches) {
         setOpen(false);
       }
     });
   });
+
+  const setupFilterToggle = (panel, host) => {
+    if (!panel || !host) return;
+    if (!panel.id) panel.id = `paperloop-filter-panel-${Math.random().toString(36).slice(2, 8)}`;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "paperloop-filter-toggle";
+    button.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-controls", panel.id);
+    button.innerHTML = '<svg class="pl-icon paperloop-filter-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 3H2l8 9.5V19l4 2v-8.5L22 3z"/></svg><span>Filter</span>';
+    const activeCount = panel.querySelectorAll("li.selected a, a.selected").length;
+    if (activeCount) {
+      const badge = document.createElement("span");
+      badge.className = "paperloop-filter-count";
+      badge.textContent = String(activeCount);
+      button.appendChild(badge);
+      button.classList.add("has-active-filters");
+    }
+    host.appendChild(button);
+    const setFiltersOpen = (open) => {
+      panel.classList.toggle("is-open", open);
+      button.classList.toggle("is-open", open);
+      button.setAttribute("aria-expanded", String(open));
+    };
+    button.addEventListener("click", () => setFiltersOpen(!panel.classList.contains("is-open")));
+    document.addEventListener("click", (event) => {
+      if (panel.classList.contains("is-open") && !panel.contains(event.target) && !button.contains(event.target)) setFiltersOpen(false);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && panel.classList.contains("is-open")) { setFiltersOpen(false); button.focus(); }
+    });
+  };
+
+  setupFilterToggle(document.getElementById("changelist-filter"), document.getElementById("toolbar"));
+  const recyclerFilters = document.querySelector(".recycler-filter-sidebar");
+  if (recyclerFilters) {
+    const filterRow = recyclerFilters.parentElement;
+    setupFilterToggle(recyclerFilters, filterRow ? filterRow.previousElementSibling : null);
+  }
 
   const motionPage = document.querySelector(".landing-page, .about-page");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");

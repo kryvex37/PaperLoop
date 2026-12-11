@@ -1523,23 +1523,26 @@ html[data-theme] :is(.sidebar-workspace-note, .institution-sidebar-panel .sideba
   }
 }
 
-/* Mobile Slide-Over Drawer for Workspace Sidebars (< 992px) */
-@media (max-width: 991.98px) {
+/* Mobile Slide-Over Drawer for Workspace Sidebars (<= 1024px) */
+@media (max-width: 1024px) {
   .institution-sidebar,
   .recycler-sidebar {
     position: fixed !important;
     top: 0 !important;
-    left: -320px !important;
-    width: 290px !important;
-    height: 100vh !important;
+    left: 0 !important;
+    width: min(290px, 84vw) !important;
+    max-width: 84vw !important;
+    height: 100dvh !important;
     z-index: 1060 !important;
     margin: 0 !important;
-    transition: left 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    padding: 0 !important;
+    transform: translateX(-105%) !important;
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
   }
 
   .institution-sidebar.is-drawer-open,
   .recycler-sidebar.is-drawer-open {
-    left: 0 !important;
+    transform: translateX(0) !important;
   }
 
   .institution-sidebar-panel,

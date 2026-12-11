@@ -5,43 +5,57 @@
 .paperloop-admin-topbar-actions #logout-form { display: flex; align-items: center; margin: 0; }
 .paperloop-admin-topbar-actions .paperloop-utility-link { white-space: nowrap; flex: 0 0 auto; }
 
-html[data-theme="light"] body .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]),
-html[data-theme="light"] body .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link { color: #111827 !important; }
-html[data-theme="light"] body .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]):hover,
-html[data-theme="light"] body .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]):focus-visible,
-html[data-theme="light"] body .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link:hover,
-html[data-theme="light"] body .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link:focus-visible { color: #14532D !important; }
+html[data-theme="light"] body:has(.paperloop-admin-dashboard) .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]),
+html[data-theme="light"] body:has(.paperloop-admin-dashboard) .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link { color: #111827 !important; }
+html[data-theme="light"] body:has(.paperloop-admin-dashboard) .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]):hover,
+html[data-theme="light"] body:has(.paperloop-admin-dashboard) .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]):focus-visible,
+html[data-theme="light"] body:has(.paperloop-admin-dashboard) .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link:hover,
+html[data-theme="light"] body:has(.paperloop-admin-dashboard) .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link:focus-visible { color: #14532D !important; }
 
-html[data-theme="dark"] body .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]),
-html[data-theme="dark"] body .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link,
-html[data-theme="forest"] body .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]),
-html[data-theme="forest"] body .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link { color: #F9FAFB !important; }
-html[data-theme="dark"] body .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]):hover,
-html[data-theme="dark"] body .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]):focus-visible,
-html[data-theme="dark"] body .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link:hover,
-html[data-theme="dark"] body .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link:focus-visible,
-html[data-theme="forest"] body .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]):hover,
-html[data-theme="forest"] body .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]):focus-visible,
-html[data-theme="forest"] body .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link:hover,
-html[data-theme="forest"] body .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link:focus-visible { color: #4ADE80 !important; }
+html[data-theme="dark"] body:has(.paperloop-admin-dashboard) .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]),
+html[data-theme="dark"] body:has(.paperloop-admin-dashboard) .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link,
+html[data-theme="forest"] body:has(.paperloop-admin-dashboard) .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]),
+html[data-theme="forest"] body:has(.paperloop-admin-dashboard) .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link { color: #F9FAFB !important; }
+html[data-theme="dark"] body:has(.paperloop-admin-dashboard) .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]):hover,
+html[data-theme="dark"] body:has(.paperloop-admin-dashboard) .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]):focus-visible,
+html[data-theme="dark"] body:has(.paperloop-admin-dashboard) .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link:hover,
+html[data-theme="dark"] body:has(.paperloop-admin-dashboard) .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link:focus-visible,
+html[data-theme="forest"] body:has(.paperloop-admin-dashboard) .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]):hover,
+html[data-theme="forest"] body:has(.paperloop-admin-dashboard) .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]):focus-visible,
+html[data-theme="forest"] body:has(.paperloop-admin-dashboard) .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link:hover,
+html[data-theme="forest"] body:has(.paperloop-admin-dashboard) .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link:focus-visible { color: #4ADE80 !important; }
 
 @media (prefers-color-scheme: light) {
-  html[data-theme="system"] body .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]),
-  html[data-theme="system"] body .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link { color: #111827 !important; }
-  html[data-theme="system"] body .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]):hover,
-  html[data-theme="system"] body .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]):focus-visible,
-  html[data-theme="system"] body .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link:hover,
-  html[data-theme="system"] body .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link:focus-visible { color: #14532D !important; }
+  html[data-theme="system"] body:has(.paperloop-admin-dashboard) .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]),
+  html[data-theme="system"] body:has(.paperloop-admin-dashboard) .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link { color: #111827 !important; }
+  html[data-theme="system"] body:has(.paperloop-admin-dashboard) .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]):hover,
+  html[data-theme="system"] body:has(.paperloop-admin-dashboard) .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]):focus-visible,
+  html[data-theme="system"] body:has(.paperloop-admin-dashboard) .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link:hover,
+  html[data-theme="system"] body:has(.paperloop-admin-dashboard) .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link:focus-visible { color: #14532D !important; }
 }
 
 @media (prefers-color-scheme: dark) {
-  html[data-theme="system"] body .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]),
-  html[data-theme="system"] body .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link { color: #F9FAFB !important; }
-  html[data-theme="system"] body .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]):hover,
-  html[data-theme="system"] body .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]):focus-visible,
-  html[data-theme="system"] body .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link:hover,
-  html[data-theme="system"] body .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link:focus-visible { color: #4ADE80 !important; }
+  html[data-theme="system"] body:has(.paperloop-admin-dashboard) .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]),
+  html[data-theme="system"] body:has(.paperloop-admin-dashboard) .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link { color: #F9FAFB !important; }
+  html[data-theme="system"] body:has(.paperloop-admin-dashboard) .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]):hover,
+  html[data-theme="system"] body:has(.paperloop-admin-dashboard) .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]):focus-visible,
+  html[data-theme="system"] body:has(.paperloop-admin-dashboard) .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link:hover,
+  html[data-theme="system"] body:has(.paperloop-admin-dashboard) .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link:focus-visible { color: #4ADE80 !important; }
 }
+
+/* Non-dashboard subpages: header bar is dark in every theme, so controls are white. */
+html[data-theme] body:not(:has(.paperloop-admin-dashboard)) .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]):not(.nav-cta),
+html[data-theme] body:not(:has(.paperloop-admin-dashboard)) .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link { color: #FFFFFF !important; }
+html[data-theme] body:not(:has(.paperloop-admin-dashboard)) .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]):not(.nav-cta):hover,
+html[data-theme] body:not(:has(.paperloop-admin-dashboard)) .paperloop-admin-topbar-actions .paperloop-utility-link:not([class*="btn"]):not([class*="button"]):not(.nav-cta):focus-visible,
+html[data-theme] body:not(:has(.paperloop-admin-dashboard)) .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link:hover,
+html[data-theme] body:not(:has(.paperloop-admin-dashboard)) .paperloop-admin-topbar-actions #logout-form .paperloop-utility-link:focus-visible { color: #4ADE80 !important; }
+body:not(:has(.paperloop-admin-dashboard)) .paperloop-sidebar-toggle { color: #FFFFFF; background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .25); }
+body:not(:has(.paperloop-admin-dashboard)) .paperloop-sidebar-toggle:hover { color: #4ADE80; background: rgba(255, 255, 255, .14); }
+
+/* Far-right green pill: white label on solid green in every theme/context. */
+.paperloop-admin-primary-action { background: #15803D !important; border-color: #14532D !important; color: #FFFFFF !important; }
+.paperloop-admin-primary-action:hover { background: #16A34A !important; color: #FFFFFF !important; }
 
 /* ---- 2. KPI pills & sublines: no clipping where space allows ---- */
 .admin-dashboard-heading > div { min-width: 0; }
@@ -144,4 +158,1105 @@ html[data-theme="forest"] body .paperloop-admin-topbar-actions #logout-form .pap
 @media (max-width: 520px) {
   .admin-kpi-trend { max-width: none; }
   .admin-kpi-bottom svg { flex-basis: 52px; }
+}
+
+/* ---- 5. All admin subpages: object tools, breadcrumbs, action bar ---- */
+.object-tools a.addlink {
+  background: #15803D !important;
+  color: #FFFFFF !important;
+  border: 1px solid #14532D !important;
+  border-radius: 999px !important;
+  font-weight: 750;
+}
+.object-tools a.addlink:hover { background: #16A34A !important; color: #FFFFFF !important; }
+.object-tools a:not(.addlink) {
+  background: var(--color-card-bg) !important;
+  color: var(--color-text-primary) !important;
+  border: 1px solid var(--color-border) !important;
+}
+.object-tools a:hover { transform: translateY(-1px); }
+html[data-theme] body .breadcrumbs { background: var(--color-section-bg) !important; color: var(--color-text-secondary) !important; border-bottom: 1px solid var(--color-border) !important; }
+html[data-theme] body .breadcrumbs a:not([class*="btn"]):not([class*="button"]):not(.nav-cta) { color: var(--color-link) !important; }
+html[data-theme] body .breadcrumbs a:not([class*="btn"]):not([class*="button"]):not(.nav-cta):hover { color: var(--color-link-hover) !important; }
+
+#changelist .actions { color: var(--color-text-primary) !important; }
+#changelist .actions label { color: var(--color-text-primary) !important; font-weight: 650; }
+#changelist .actions .button,
+#changelist .actions button[name="index"] {
+  background: var(--color-primary) !important;
+  color: var(--color-button-text) !important;
+  border: 1px solid var(--color-primary) !important;
+  border-radius: 999px !important;
+  font-weight: 700;
+}
+#changelist .actions .button:hover,
+#changelist .actions button[name="index"]:hover { background: var(--color-primary-hover) !important; color: var(--color-button-text) !important; }
+.action-counter { color: var(--color-text-secondary) !important; }
+
+/* ---- 6. Tables, pagination, filters, forms on every model page ---- */
+#changelist table thead th,
+.module table thead th,
+#content table thead th {
+  background: var(--pl-table-head, var(--color-section-bg)) !important;
+  color: var(--color-text-primary) !important;
+  border-color: var(--color-border) !important;
+}
+#changelist table thead th a,
+.module table thead th a,
+#content table thead th a { color: var(--color-text-primary) !important; }
+#changelist table thead th a:hover,
+.module table thead th a:hover { color: var(--color-primary) !important; }
+#content .module td, #content .module th { color: var(--color-text-primary); }
+.paginator { color: var(--color-text-secondary) !important; }
+.paginator a { color: var(--color-link) !important; }
+.paginator a:hover { color: var(--color-link-hover) !important; }
+.paginator .this-page { color: var(--color-text-primary) !important; font-weight: 750; }
+#changelist-filter { background: var(--color-card-bg) !important; color: var(--color-text-primary) !important; border-color: var(--color-border) !important; }
+#changelist-filter a { color: var(--color-link) !important; }
+#changelist-filter a:hover { color: var(--color-link-hover) !important; }
+
+#content label { color: var(--color-text-primary) !important; }
+#content .help, #content .helptext { color: var(--color-text-secondary) !important; }
+#content :is(input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="file"]), select, textarea) {
+  color: var(--color-text-primary) !important;
+  background-color: var(--color-input-bg) !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: 10px !important;
+}
+#content option { color: var(--color-text-primary) !important; background-color: var(--color-card-bg) !important; }
+#content input[type="submit"].default,
+#content .submit-row input.default,
+.delete-confirmation input[type="submit"] {
+  background: #15803D !important;
+  color: #FFFFFF !important;
+  border: 1px solid #14532D !important;
+  border-radius: 999px !important;
+  font-weight: 750;
+}
+#content input[type="submit"].default:hover,
+#content .submit-row input.default:hover,
+.delete-confirmation input[type="submit"]:hover { background: #16A34A !important; color: #FFFFFF !important; }
+#content input[type="submit"]:not(.default),
+#content .submit-row input[type="submit"] {
+  background: var(--color-card-bg) !important;
+  color: var(--color-text-primary) !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: 999px !important;
+}
+.deletelink { color: var(--color-status-danger) !important; }
+.errorlist li { color: var(--color-status-danger) !important; background: var(--color-status-danger-bg) !important; }
+
+/* ---- 7. Sidebar surfaces on non-dashboard pages + focus rings ---- */
+#nav-sidebar.paperloop-admin-sidebar { background: var(--color-sidebar-bg) !important; color: var(--color-text-primary) !important; }
+.paperloop-admin-model-group tr.current-model th a { color: var(--color-primary) !important; font-weight: 750; }
+.object-tools a:focus-visible,
+.breadcrumbs a:focus-visible,
+#changelist .actions .button:focus-visible,
+#changelist .actions button[name="index"]:focus-visible,
+#changelist .actions select:focus-visible,
+.paginator a:focus-visible,
+#changelist-filter a:focus-visible,
+#content input:focus-visible,
+#content select:focus-visible,
+#content textarea:focus-visible,
+#content input[type="submit"]:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+.object-tools a,
+.breadcrumbs a,
+#changelist .actions .button,
+#changelist .actions button[name="index"],
+#content input[type="submit"] {
+  transition: transform .18s ease, border-color .18s ease, background-color .18s ease, color .18s ease, box-shadow .18s ease;
+}
+
+/* ---- 8. Admin profile moved to top bar; sidebar bottom stays clean ---- */
+.paperloop-admin-topbar-actions .paperloop-admin-profile-topbar {
+  display: flex;
+  min-height: 0;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  margin: 0;
+  padding: 4px 8px 4px 4px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-card-bg);
+  transition: transform .18s ease, border-color .18s ease, background-color .18s ease, color .18s ease, box-shadow .18s ease;
+}
+.paperloop-admin-topbar-actions .paperloop-admin-profile-topbar:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--color-primary) 45%, var(--color-border));
+}
+.paperloop-admin-topbar-actions .paperloop-admin-profile-copy strong {
+  max-width: 190px;
+  color: var(--color-text-primary);
+}
+.paperloop-admin-topbar-actions .paperloop-admin-profile-copy small { color: var(--color-text-secondary); }
+.paperloop-admin-topbar-actions .paperloop-admin-profile > a { margin-left: 0; color: var(--color-text-secondary); }
+.paperloop-admin-topbar-actions .paperloop-admin-profile > a:hover { color: var(--color-primary); }
+.paperloop-admin-topbar-actions .paperloop-admin-profile > a:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+@media (max-width: 900px) {
+  .paperloop-admin-topbar-actions .paperloop-admin-profile-copy strong { max-width: 130px; }
+}
+@media (max-width: 767px) {
+  .paperloop-admin-topbar-actions .paperloop-admin-profile-copy { display: none; }
+  .paperloop-admin-topbar-actions .paperloop-admin-profile-topbar { padding: 4px; }
+}
+
+/* ---- 9. Profile dropdown menu (top-right) ---- */
+.paperloop-admin-profile-menu { position: relative; flex: 0 1 auto; min-width: 0; }
+button.paperloop-admin-profile-topbar { font: inherit; cursor: pointer; text-align: left; }
+.paperloop-admin-profile-chevron { width: 16px; height: 16px; flex: 0 0 16px; color: var(--color-text-secondary); transition: transform .18s ease; }
+button.paperloop-admin-profile-topbar[aria-expanded="true"] .paperloop-admin-profile-chevron { transform: rotate(180deg); }
+.paperloop-admin-profile-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 80;
+  height: auto;
+  overflow: visible;
+  box-sizing: border-box;
+  min-width: 220px;
+  max-width: calc(100vw - 24px);
+  padding: 6px 6px 8px;
+  border: 1px solid var(--color-border) !important;
+  border-radius: 14px;
+  background: var(--color-card-bg) !important;
+  color: var(--color-text-primary) !important;
+  box-shadow: 0 18px 44px var(--color-shadow);
+}
+.paperloop-admin-profile-dropdown[hidden] { display: none; }
+html[data-theme] body .paperloop-admin-profile-dropdown a:not([class*="btn"]):not([class*="button"]):not(.nav-cta) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 9px 11px;
+  border-radius: 9px;
+  color: var(--color-text-primary) !important;
+  background: transparent;
+  font-family: inherit;
+  font-size: .8rem;
+  font-weight: 650;
+  line-height: 1.45;
+  letter-spacing: normal;
+  text-transform: none;
+  text-decoration: none;
+  transition: background-color .16s ease, color .16s ease, transform .16s ease;
+}
+html[data-theme] body .paperloop-admin-profile-dropdown a:not([class*="btn"]):not([class*="button"]):not(.nav-cta):hover,
+html[data-theme] body .paperloop-admin-profile-dropdown a:not([class*="btn"]):not([class*="button"]):not(.nav-cta):focus-visible {
+  background: color-mix(in srgb, var(--color-primary) 12%, var(--color-card-bg));
+  color: var(--color-text-primary) !important;
+  transform: translateY(-1px);
+}
+.paperloop-admin-profile-dropdown form { margin: 0 !important; padding: 0; }
+.paperloop-admin-profile-dropdown form button {
+  display: flex;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 9px 11px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--color-text-primary) !important;
+  font-family: inherit !important;
+  font-size: .8rem !important;
+  font-weight: 650 !important;
+  line-height: 1.45;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color .16s ease, transform .16s ease;
+}
+.paperloop-admin-profile-dropdown form button:hover,
+.paperloop-admin-profile-dropdown form button:focus-visible { background: color-mix(in srgb, var(--color-primary) 12%, var(--color-card-bg)); color: var(--color-text-primary) !important; transform: translateY(-1px); box-shadow: none; }
+.paperloop-admin-profile-dropdown a:focus-visible,
+.paperloop-admin-profile-dropdown form button:focus-visible,
+button.paperloop-admin-profile-topbar:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+@media (max-width: 767px) {
+  .paperloop-admin-profile-dropdown { min-width: 200px; }
+}
+
+/* ---- 10. Compact avatar at rest; expand on hover/focus-within ---- */
+.paperloop-admin-profile-menu { position: relative; z-index: 90; padding-bottom: 10px; margin-bottom: -10px; }
+.paperloop-admin-topbar-actions .paperloop-admin-profile-topbar {
+  padding: 4px;
+  border-color: transparent;
+  background: transparent;
+  gap: 0;
+}
+.paperloop-admin-topbar-actions .paperloop-admin-profile-copy {
+  max-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  overflow: hidden;
+  transition: max-width .22s ease, opacity .18s ease, visibility .18s ease;
+}
+.paperloop-admin-topbar-actions .paperloop-admin-profile-copy strong,
+.paperloop-admin-topbar-actions .paperloop-admin-profile-copy small { white-space: nowrap; }
+.paperloop-admin-profile-chevron { display: none; }
+.paperloop-admin-profile-menu:hover .paperloop-admin-profile-topbar,
+.paperloop-admin-profile-menu:focus-within .paperloop-admin-profile-topbar,
+.paperloop-admin-profile-menu.is-open .paperloop-admin-profile-topbar {
+  padding: 4px 10px 4px 4px;
+  border-color: var(--color-border);
+  background: var(--color-card-bg);
+  gap: 9px;
+}
+.paperloop-admin-profile-menu:hover .paperloop-admin-profile-copy,
+.paperloop-admin-profile-menu:focus-within .paperloop-admin-profile-copy,
+.paperloop-admin-profile-menu.is-open .paperloop-admin-profile-copy {
+  display: grid;
+  max-width: 190px;
+  opacity: 1;
+  visibility: visible;
+}
+.paperloop-admin-profile-menu:hover .paperloop-admin-profile-chevron,
+.paperloop-admin-profile-menu:focus-within .paperloop-admin-profile-chevron,
+.paperloop-admin-profile-menu.is-open .paperloop-admin-profile-chevron { display: block; }
+.paperloop-admin-profile-dropdown { display: none; top: 100%; }
+.paperloop-admin-profile-menu:hover .paperloop-admin-profile-dropdown,
+.paperloop-admin-profile-menu:has(.paperloop-admin-profile-dropdown:focus-within) .paperloop-admin-profile-dropdown,
+.paperloop-admin-profile-menu.is-open .paperloop-admin-profile-dropdown { display: block; }
+.paperloop-admin-sidebar-scroll { padding-bottom: 20px; }
+
+/* ---- 11. Admin search: single pill container, clean inner input ---- */
+.paperloop-admin-global-search {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 9999px;
+  background: var(--color-section-bg);
+}
+.paperloop-admin-global-search:focus-within {
+  border-color: var(--color-primary) !important;
+  box-shadow: 0 0 0 3px var(--color-focus-ring);
+  outline: none;
+}
+.paperloop-admin-global-search > .pl-icon { flex: 0 0 auto; }
+.paperloop-admin-global-search input#nav-filter {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  padding: 0;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  background-color: transparent !important;
+}
+.paperloop-admin-global-search input#nav-filter:focus-visible { outline: none !important; box-shadow: none !important; }
+.paperloop-admin-global-search input#nav-filter::-webkit-search-cancel-button { display: none; }
+.paperloop-admin-global-search kbd {
+  flex: 0 0 auto;
+  margin-left: auto;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* ---- 12. Collapsed avatar chevron: visible at rest, rotates on expand ---- */
+.paperloop-admin-profile-chevron {
+  display: block;
+  margin-left: 2px;
+  color: #FFFFFF;
+  transition: transform .18s ease, color .18s ease;
+}
+html[data-theme="light"] body:has(.paperloop-admin-dashboard) .paperloop-admin-profile-chevron { color: #111827; }
+html[data-theme="dark"] body:has(.paperloop-admin-dashboard) .paperloop-admin-profile-chevron { color: #D1FAE5; }
+html[data-theme="forest"] body:has(.paperloop-admin-dashboard) .paperloop-admin-profile-chevron { color: #D1FAE5; }
+@media (prefers-color-scheme: light) {
+  html[data-theme="system"] body:has(.paperloop-admin-dashboard) .paperloop-admin-profile-chevron { color: #111827; }
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme="system"] body:has(.paperloop-admin-dashboard) .paperloop-admin-profile-chevron { color: #D1FAE5; }
+}
+.paperloop-admin-profile-menu:hover .paperloop-admin-profile-chevron,
+.paperloop-admin-profile-menu:focus-within .paperloop-admin-profile-chevron,
+.paperloop-admin-profile-menu.is-open .paperloop-admin-profile-chevron {
+  margin-left: 0;
+  transform: rotate(180deg);
+}
+
+/* ---- 13. Log out button: zeroed form wrapper, identical item box ---- */
+.paperloop-admin-profile-dropdown form {
+  display: block;
+  width: 100%;
+  margin: 0 !important;
+  padding: 0;
+}
+.paperloop-admin-profile-dropdown form button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 9px 11px;
+  border: none;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  font-family: inherit;
+  font-size: .8rem;
+  font-weight: 650;
+  line-height: 1.45;
+  letter-spacing: normal;
+  text-transform: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* ---- 14. Sidebar accordion tree: pill parents + vertical guide line ---- */
+.paperloop-admin-model-group { margin: 0 0 6px; }
+.paperloop-admin-group-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: var(--color-text-secondary);
+  transition: background-color .16s ease, color .16s ease;
+}
+.paperloop-admin-group-title .paperloop-admin-group-icon { width: 16px; height: 16px; flex: 0 0 16px; color: var(--color-text-secondary); }
+.paperloop-admin-group-title:hover { background: var(--color-section-bg); color: var(--color-text-primary); }
+.paperloop-admin-group-title:hover .paperloop-admin-group-icon { color: var(--color-primary); }
+.paperloop-admin-model-group[open] .paperloop-admin-group-title {
+  background: color-mix(in srgb, var(--color-primary) 10%, transparent);
+  color: var(--color-text-primary);
+}
+.paperloop-admin-model-group[open] .paperloop-admin-group-title .paperloop-admin-group-icon { color: var(--color-primary); }
+.paperloop-admin-model-group .paperloop-admin-group-title::after {
+  float: none;
+  margin-left: auto;
+  flex: 0 0 auto;
+  color: var(--color-text-secondary);
+  font-size: .8rem;
+  line-height: 1;
+}
+.paperloop-admin-model-group[open] .paperloop-admin-group-title::after { content: "⌄"; }
+.paperloop-admin-model-group:not([open]) .paperloop-admin-group-title::after { content: "⌃"; }
+
+.paperloop-admin-model-group table {
+  margin-left: 18px;
+  border-left: 1px solid color-mix(in srgb, var(--color-primary) 28%, var(--color-border));
+}
+.paperloop-admin-model-group th a {
+  padding: 7px 9px 7px 14px;
+  border-radius: 8px;
+  transition: background-color .16s ease, color .16s ease, transform .16s ease;
+}
+.paperloop-admin-model-group th a:hover { background: var(--color-section-bg); }
+.paperloop-admin-model-group tr.current-model { background: color-mix(in srgb, var(--color-primary) 12%, transparent); border-radius: 8px; }
+.paperloop-admin-quicknav a { border-radius: 8px; }
+
+/* ---- 15. Borderless tree rows: one continuous guide line, tighter rhythm ---- */
+html[data-theme] #nav-sidebar .paperloop-admin-quicknav { gap: 2px; }
+html[data-theme] #nav-sidebar .paperloop-admin-quicknav a { min-height: 36px; padding: 6px 10px; }
+html[data-theme] #nav-sidebar .paperloop-admin-model-group table {
+  background: transparent !important;
+  border: none !important;
+  border-left: 1px solid color-mix(in srgb, var(--color-primary) 28%, var(--color-border)) !important;
+  box-shadow: none !important;
+}
+html[data-theme] #nav-sidebar .paperloop-admin-model-group tr,
+html[data-theme] #nav-sidebar .paperloop-admin-model-group th,
+html[data-theme] #nav-sidebar .paperloop-admin-model-group td {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+html[data-theme] #nav-sidebar .paperloop-admin-model-group th a {
+  padding: 6px 10px;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+html[data-theme] #nav-sidebar .paperloop-admin-model-group th a:hover { background: var(--color-section-bg) !important; }
+html[data-theme] #nav-sidebar .paperloop-admin-model-group td a {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+html[data-theme] #nav-sidebar .paperloop-admin-model-group td a:hover { background: var(--color-section-bg) !important; }
+html[data-theme] #nav-sidebar .paperloop-admin-model-group tr.current-model th a {
+  background: color-mix(in srgb, var(--color-primary) 12%, transparent) !important;
+  border-radius: 8px;
+}
+
+/* ---- 16. Multi-accent sidebar/nav icons (18-22px, tinted badges) ---- */
+.paperloop-admin-quicknav a.tone-blue { --nav-accent: #3B82F6; }
+.paperloop-admin-quicknav a.tone-emerald { --nav-accent: #10B981; }
+.paperloop-admin-quicknav a.tone-violet { --nav-accent: #8B5CF6; }
+.paperloop-admin-quicknav a.tone-amber { --nav-accent: #D97706; }
+.paperloop-admin-quicknav a.tone-teal { --nav-accent: #14B8A6; }
+.paperloop-admin-quicknav a .pl-icon {
+  box-sizing: content-box;
+  width: 18px;
+  height: 18px;
+  padding: 3px;
+  border-radius: 7px;
+  color: var(--nav-accent, var(--color-primary));
+  background: color-mix(in srgb, var(--nav-accent, var(--color-primary)) 14%, transparent);
+  transition: transform .18s ease, background-color .18s ease, color .18s ease;
+}
+.paperloop-admin-quicknav a:hover .pl-icon,
+.paperloop-admin-quicknav a:focus-visible .pl-icon,
+.paperloop-admin-quicknav a.is-active .pl-icon { transform: translateY(-1px) scale(1.08); }
+.paperloop-admin-group-title .paperloop-admin-group-icon {
+  box-sizing: content-box;
+  width: 16px;
+  height: 16px;
+  padding: 2px;
+  border-radius: 6px;
+  color: #6366F1;
+  background: color-mix(in srgb, #6366F1 14%, transparent);
+}
+.paperloop-admin-model-group td a.paperloop-model-add { color: #D97706 !important; font-weight: 800; }
+.paperloop-admin-model-group td a.paperloop-model-list .pl-icon { color: #3B82F6; }
+.paperloop-admin-model-group td a:hover { transform: translateY(-1px); }
+
+.admin-kpi-grid .admin-kpi-card:nth-child(1) .admin-kpi-icon { color: #3B82F6; background: color-mix(in srgb, #3B82F6 14%, var(--color-section-bg)); }
+.admin-kpi-grid .admin-kpi-card:nth-child(2) .admin-kpi-icon { color: #10B981; background: color-mix(in srgb, #10B981 14%, var(--color-section-bg)); }
+.admin-kpi-grid .admin-kpi-card:nth-child(3) .admin-kpi-icon { color: #D97706; background: color-mix(in srgb, #D97706 14%, var(--color-section-bg)); }
+.admin-kpi-grid .admin-kpi-card:nth-child(4) .admin-kpi-icon { color: #8B5CF6; background: color-mix(in srgb, #8B5CF6 14%, var(--color-section-bg)); }
+
+/* ---- 17. Unified sidebar width; labels fit without mid-word ellipsis ---- */
+#nav-sidebar.paperloop-admin-sidebar { width: 270px; flex: 0 0 270px; }
+.paperloop-admin-quicknav a span { min-width: 0; overflow: visible; text-overflow: clip; white-space: normal; }
+.paperloop-admin-model-group th a { overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: break-word; }
+.paperloop-admin-sidebar-brand strong, .paperloop-admin-sidebar-brand small { white-space: normal; overflow: visible; text-overflow: clip; }
+
+/* ---- 18. Nested model rows: left per-model icons, no right-edge actions ---- */
+.paperloop-admin-model-group td a.paperloop-model-add,
+.paperloop-admin-model-group td a.paperloop-model-list { display: none !important; }
+.paperloop-model-label { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.paperloop-model-label > span { min-width: 0; overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: break-word; }
+.paperloop-model-icon.tone-blue { --nav-accent: #3B82F6; }
+.paperloop-model-icon.tone-emerald { --nav-accent: #10B981; }
+.paperloop-model-icon.tone-violet { --nav-accent: #8B5CF6; }
+.paperloop-model-icon.tone-amber { --nav-accent: #D97706; }
+.paperloop-model-icon.tone-teal { --nav-accent: #14B8A6; }
+.paperloop-model-icon.tone-indigo { --nav-accent: #6366F1; }
+.paperloop-model-icon {
+  box-sizing: content-box;
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+  padding: 2px;
+  border-radius: 6px;
+  color: var(--nav-accent, var(--color-primary));
+  background: color-mix(in srgb, var(--nav-accent, var(--color-primary)) 14%, transparent);
+  vertical-align: middle;
+  transition: transform .18s ease, background-color .18s ease, color .18s ease;
+}
+.paperloop-admin-model-group th a:hover .paperloop-model-icon,
+.paperloop-admin-model-group th a:focus-visible .paperloop-model-icon,
+.paperloop-admin-model-group tr.current-model .paperloop-model-icon { transform: translateY(-1px) scale(1.08); }
+
+/* ---- 19. Expanded groups always visible: no clipping/hiding of sub-options ---- */
+.paperloop-admin-sidebar-scroll { max-height: none; }
+.paperloop-admin-model-group { display: block; height: auto; max-height: none; overflow: visible; }
+.paperloop-admin-model-group[open] > table { display: table; height: auto; max-height: none; visibility: visible; opacity: 1; }
+.paperloop-admin-model-group[open] > table > tbody { display: table-row-group; height: auto; max-height: none; visibility: visible; opacity: 1; }
+.paperloop-admin-model-group[open] > table > tbody > tr { display: table-row; height: auto; max-height: none; visibility: visible; opacity: 1; }
+.paperloop-admin-model-group[open] > table > tbody > tr > th { display: table-cell; height: auto; max-height: none; visibility: visible; opacity: 1; }
+.paperloop-admin-model-group[open] > table > tbody > tr > th a { display: block; height: auto; max-height: none; visibility: visible; opacity: 1; color: var(--color-text-secondary); }
+.paperloop-admin-model-group[open] > table > tbody > tr > th a:hover { color: var(--color-primary); }
+.paperloop-admin-model-group tr.current-model > th a { color: var(--color-primary) !important; }
+
+/* ---- 20. Profile dropdown: one identical item box for links + Log out ---- */
+.paperloop-admin-profile-dropdown { padding: 8px !important; }
+.paperloop-admin-topbar-actions .paperloop-admin-profile-dropdown form#logout-form {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html[data-theme] body .paperloop-admin-profile-dropdown a:not([class*="btn"]):not([class*="button"]):not(.nav-cta),
+html[data-theme] body .paperloop-admin-profile-dropdown form button {
+  display: flex !important;
+  align-items: center;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 9px 11px !important;
+  border: 0 !important;
+  border-radius: 9px;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--color-text-primary) !important;
+  font: inherit;
+  font-family: inherit !important;
+  font-size: .8rem !important;
+  font-weight: 650 !important;
+  line-height: 1.45 !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  text-align: left !important;
+  text-decoration: none;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+html[data-theme] body .paperloop-admin-profile-dropdown a:not([class*="btn"]):not([class*="button"]):not(.nav-cta):hover,
+html[data-theme] body .paperloop-admin-profile-dropdown a:not([class*="btn"]):not([class*="button"]):not(.nav-cta):focus-visible,
+html[data-theme] body .paperloop-admin-profile-dropdown form button:hover,
+html[data-theme] body .paperloop-admin-profile-dropdown form button:focus-visible {
+  background: color-mix(in srgb, var(--color-primary) 12%, var(--color-card-bg)) !important;
+  color: var(--color-text-primary) !important;
+  box-shadow: none !important;
+  transform: translateY(-1px);
+}
+
+/* ---- 21. Admin sidebar: bottom meta line + collapsed mini rail ---- */
+.paperloop-admin-sidebar-meta {
+  flex: 0 0 auto;
+  margin: 10px 13px 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-size: .62rem;
+  font-weight: 650;
+  letter-spacing: .02em;
+}
+@media (min-width: 1025px) {
+  #main:not(.shifted) > #nav-sidebar {
+    width: 76px !important;
+    flex: 0 0 76px !important;
+    margin-left: 0 !important;
+    visibility: visible !important;
+  }
+  #main:not(.shifted) > #nav-sidebar + .content { max-width: calc(100% - 76px) !important; }
+  html[data-theme] body:has(.paperloop-admin-dashboard) #main:not(.shifted) #content-start.content { width: calc(100% - 76px) !important; }
+  #main:not(.shifted) .paperloop-admin-sidebar-brand span,
+  #main:not(.shifted) .paperloop-admin-quicknav a span,
+  #main:not(.shifted) .paperloop-admin-nav-label,
+  #main:not(.shifted) .paperloop-admin-group-title span,
+  #main:not(.shifted) .paperloop-admin-group-title::after,
+  #main:not(.shifted) .paperloop-admin-model-group table,
+  #main:not(.shifted) .paperloop-admin-sidebar-meta { display: none !important; }
+  #main:not(.shifted) .paperloop-admin-sidebar-brand { justify-content: center; margin: 9px 6px 10px; padding: 10px 0 14px; }
+  #main:not(.shifted) .paperloop-admin-quicknav a,
+  #main:not(.shifted) .paperloop-admin-group-title { justify-content: center; }
+}
+
+/* ---- 22. Sidebar anti-clipping: shrinkable scroll area, no negative offsets ---- */
+.paperloop-admin-sidebar-scroll { min-height: 0; min-width: 0; overflow-x: hidden; }
+.paperloop-admin-sidebar-meta { flex: 0 0 auto; }
+@media (min-width: 1025px) {
+  #nav-sidebar.paperloop-admin-sidebar {
+    box-sizing: border-box;
+    margin-left: 0 !important;
+    transform: none !important;
+  }
+  #main > #nav-sidebar + .content { min-width: 0; }
+  .paperloop-admin-sidebar-scroll { padding-left: 16px; padding-right: 16px; }
+  .paperloop-admin-nav-label { margin-left: 6px; }
+  .paperloop-admin-topbar-left { min-width: 0; flex: 1 1 auto; }
+  .paperloop-admin-global-search { min-width: 0; max-width: 100%; }
+  .paperloop-admin-topbar-actions { flex: 0 0 auto; }
+}
+
+/* ---- 23. Vendor sticky left offset + non-dashboard height constraint ---- */
+#nav-sidebar.paperloop-admin-sidebar { left: 0 !important; }
+@media (min-width: 1025px) {
+  body:not(:has(.paperloop-admin-dashboard)) #nav-sidebar.paperloop-admin-sidebar {
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    max-height: 100vh;
+    overflow: hidden;
+  }
+  body:not(:has(.paperloop-admin-dashboard)) .paperloop-admin-sidebar-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+}
+
+/* ---- 24. Collapsed mini rail: strict containment, content min-width ---- */
+@media (min-width: 1025px) {
+  #main:not(.shifted) > #nav-sidebar { overflow: hidden !important; }
+  #main:not(.shifted) .paperloop-admin-sidebar-scroll { overflow: hidden !important; }
+  #main:not(.shifted) > #nav-sidebar + .content { min-width: 0; }
+  #toggle-nav-sidebar[aria-expanded="false"] { color: var(--color-primary); }
+}
+
+/* ---- 25. Canonical sidebar metrics: identical on Admin, Institution,
+   Recycler and shared workspace pages, in every theme ---- */
+#nav-sidebar.paperloop-admin-sidebar {
+  box-sizing: border-box;
+  align-items: stretch;
+  gap: 0;
+  margin-left: 0;
+  white-space: normal;
+}
+#nav-sidebar.paperloop-admin-sidebar :is(
+  .paperloop-admin-sidebar-brand,
+  .paperloop-admin-sidebar-scroll,
+  .paperloop-admin-quicknav a,
+  .paperloop-admin-group-title,
+  .paperloop-admin-model-group th a,
+  .paperloop-admin-sidebar-meta
+) { box-sizing: border-box; }
+#nav-sidebar.paperloop-admin-sidebar .paperloop-admin-sidebar-brand {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 20px 20px 18px;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-heading, var(--text-primary));
+}
+#nav-sidebar.paperloop-admin-sidebar .paperloop-admin-sidebar-brand a {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+#nav-sidebar.paperloop-admin-sidebar .paperloop-admin-sidebar-brand img.paperloop-sidebar-logo {
+  display: block;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  box-sizing: border-box;
+  object-fit: contain;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background: #FFFFFF;
+}
+#nav-sidebar.paperloop-admin-sidebar .paperloop-admin-sidebar-brand span { display: grid; gap: 3px; min-width: 0; }
+#nav-sidebar.paperloop-admin-sidebar .paperloop-admin-sidebar-brand strong { font-family: Manrope, "Segoe UI", sans-serif; font-size: 1rem; line-height: 1.1; letter-spacing: -.035em; }
+#nav-sidebar.paperloop-admin-sidebar .paperloop-admin-sidebar-brand small { color: var(--color-text-secondary); font-size: .57rem; font-weight: 800; letter-spacing: .12em; }
+#nav-sidebar.paperloop-admin-sidebar .paperloop-admin-sidebar-scroll {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  padding: 14px 16px 20px;
+  overflow-x: hidden;
+}
+#nav-sidebar.paperloop-admin-sidebar .paperloop-admin-nav-label { margin: 0 10px 10px; color: var(--color-text-secondary); font-size: .59rem; font-weight: 800; letter-spacing: .13em; }
+#nav-sidebar.paperloop-admin-sidebar .paperloop-admin-quicknav {
+  display: grid;
+  gap: 2px;
+  margin: 0 0 23px;
+  padding: 0;
+  border-bottom: 0;
+}
+#nav-sidebar.paperloop-admin-sidebar .paperloop-admin-quicknav a {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--color-text-secondary);
+  font-size: .78rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+#nav-sidebar.paperloop-admin-sidebar .paperloop-admin-quicknav a:hover { color: var(--color-primary); background: var(--color-section-bg); }
+#nav-sidebar.paperloop-admin-sidebar .paperloop-admin-quicknav a.is-active {
+  color: var(--color-primary);
+  background: var(--color-section-bg);
+  box-shadow: inset 3px 0 var(--color-primary);
+}
+#nav-sidebar.paperloop-admin-sidebar .paperloop-admin-group-title { display: flex; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 8px; }
+#nav-sidebar.paperloop-admin-sidebar .paperloop-admin-model-group { margin: 0 0 6px; }
+#nav-sidebar.paperloop-admin-sidebar .paperloop-admin-model-group table { margin-left: 18px; }
+#nav-sidebar.paperloop-admin-sidebar .paperloop-admin-model-group th a { padding: 6px 10px; font-size: .73rem; }
+#nav-sidebar.paperloop-admin-sidebar .paperloop-admin-sidebar-meta { flex: 0 0 auto; margin: 10px 13px 12px; padding-top: 10px; }
+@media (min-width: 1025px) {
+  #nav-sidebar.paperloop-admin-sidebar { width: 270px; flex-basis: 270px; }
+  #main:not(.shifted) > #nav-sidebar.paperloop-admin-sidebar .paperloop-admin-sidebar-brand { margin: 9px 6px 10px !important; padding: 10px 0 14px !important; }
+  body.pl-sidebar-collapsed #nav-sidebar.workspace-shared-sidebar .paperloop-admin-sidebar-brand { margin: 0 !important; padding: 20px 0 18px !important; }
+  #main:not(.shifted) .paperloop-admin-sidebar-scroll,
+  body.pl-sidebar-collapsed .workspace-shared-sidebar .paperloop-admin-sidebar-scroll { padding-left: 8px !important; padding-right: 8px !important; }
+}
+
+/* ---- 26. Sidebar toggle: never blur the page — backdrop hidden/unblurred
+   on desktop and whenever the sidebar is collapsed, in every theme ---- */
+.sidebar-backdrop {
+  filter: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+@media (min-width: 1025px) {
+  .sidebar-backdrop { display: none !important; }
+}
+body.pl-sidebar-collapsed .sidebar-backdrop {
+  display: none !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+body.pl-sidebar-collapsed .site-header,
+body.pl-sidebar-collapsed .institution-topbar {
+  filter: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* ---- 27. Canonical sidebar typography: Dashboard scale locked on every
+   workspace page (Dashboard, Marketplace, Chat) in every theme.
+   ID+theme scoped rem values cannot be scaled by ancestor or page CSS. ---- */
+html[data-theme] #nav-sidebar.paperloop-admin-sidebar {
+  font-size: .875rem;
+  line-height: 1.35;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+html[data-theme] #nav-sidebar.paperloop-admin-sidebar .paperloop-admin-sidebar-brand a { font-weight: 700; }
+html[data-theme] #nav-sidebar.paperloop-admin-sidebar .paperloop-admin-sidebar-brand strong {
+  font-size: 1rem;
+  line-height: 1.1;
+  font-weight: 900;
+  letter-spacing: -.035em;
+}
+html[data-theme] #nav-sidebar.paperloop-admin-sidebar .paperloop-admin-sidebar-brand small {
+  font-size: .57rem;
+  line-height: 1.3;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+html[data-theme] #nav-sidebar.paperloop-admin-sidebar .paperloop-admin-nav-label {
+  font-size: .59rem;
+  line-height: 1.3;
+  font-weight: 800;
+  letter-spacing: .13em;
+}
+html[data-theme] #nav-sidebar.paperloop-admin-sidebar .paperloop-admin-quicknav a {
+  font-size: .78rem;
+  line-height: 1.3;
+  font-weight: 650;
+  letter-spacing: normal;
+}
+html[data-theme] #nav-sidebar.paperloop-admin-sidebar .paperloop-admin-group-title {
+  font-size: .67rem;
+  line-height: 1.3;
+  font-weight: 750;
+  letter-spacing: normal;
+}
+html[data-theme] #nav-sidebar.paperloop-admin-sidebar .paperloop-admin-model-group th a {
+  font-size: .73rem;
+  line-height: 1.37;
+  font-weight: 550;
+  letter-spacing: normal;
+}
+html[data-theme] #nav-sidebar.paperloop-admin-sidebar .paperloop-admin-sidebar-meta {
+  font-size: .62rem;
+  line-height: 1.3;
+  font-weight: 650;
+  letter-spacing: .02em;
+}
+
+/* ---- 28. Solid green buttons: crisp white text in every theme.
+   Beats the generic theme link rule (paperloop-themes.css) that painted
+   button labels green-on-green via --color-link / --color-button-text. ---- */
+html[data-theme] body :is(
+  #content .object-tools a.addlink,
+  #content .addlink,
+  #content .button,
+  #changelist .actions .button,
+  #changelist .actions button[name="index"],
+  #content input[type="submit"].default,
+  #content .submit-row input[type="submit"],
+  .btn-primary,
+  .button-primary,
+  .btn-success,
+  a.button.default,
+  a.button.btn-primary,
+  a.button.button-primary
+),
+html[data-theme] body :is(
+  #content .object-tools a.addlink,
+  #content .addlink,
+  #content .button,
+  #changelist .actions .button,
+  #changelist .actions button[name="index"],
+  #content input[type="submit"].default,
+  #content .submit-row input[type="submit"],
+  .btn-primary,
+  .button-primary,
+  .btn-success,
+  a.button.default,
+  a.button.btn-primary,
+  a.button.button-primary
+):visited,
+html[data-theme] body :is(
+  #content .object-tools a.addlink,
+  #content .addlink,
+  #content .button,
+  #changelist .actions .button,
+  #changelist .actions button[name="index"],
+  #content input[type="submit"].default,
+  #content .submit-row input[type="submit"],
+  .btn-primary,
+  .button-primary,
+  .btn-success,
+  a.button.default,
+  a.button.btn-primary,
+  a.button.button-primary
+):hover,
+html[data-theme] body :is(
+  #content .object-tools a.addlink,
+  #content .addlink,
+  #content .button,
+  #changelist .actions .button,
+  #changelist .actions button[name="index"],
+  #content input[type="submit"].default,
+  #content .submit-row input[type="submit"],
+  .btn-primary,
+  .button-primary,
+  .btn-success,
+  a.button.default,
+  a.button.btn-primary,
+  a.button.button-primary
+):focus,
+html[data-theme] body :is(
+  #content .object-tools a.addlink,
+  #content .addlink,
+  #content .button,
+  #changelist .actions .button,
+  #changelist .actions button[name="index"],
+  #content input[type="submit"].default,
+  #content .submit-row input[type="submit"],
+  .btn-primary,
+  .button-primary,
+  .btn-success,
+  a.button.default,
+  a.button.btn-primary,
+  a.button.button-primary
+):active {
+  color: #FFFFFF !important;
+  background-color: #15803D !important;
+  border-color: #14532D !important;
+  font-family: var(--font-sans, "Inter", "Segoe UI", sans-serif) !important;
+  font-size: .8125rem !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  letter-spacing: normal !important;
+  text-decoration: none !important;
+}
+html[data-theme] body :is(
+  #content .object-tools a.addlink,
+  #content .addlink,
+  #content .button,
+  #changelist .actions .button,
+  #changelist .actions button[name="index"],
+  #content input[type="submit"].default,
+  #content .submit-row input[type="submit"],
+  .btn-primary,
+  .button-primary,
+  .btn-success,
+  a.button.default,
+  a.button.btn-primary,
+  a.button.button-primary
+) :is(span, svg) {
+  color: #FFFFFF !important;
+  fill: currentColor;
+  text-decoration: none !important;
+}
+html[data-theme] body :is(
+  #content .object-tools a.addlink,
+  #content .addlink,
+  #content .button,
+  #changelist .actions .button,
+  #changelist .actions button[name="index"],
+  #content input[type="submit"].default,
+  #content .submit-row input[type="submit"],
+  .btn-primary,
+  .button-primary,
+  .btn-success,
+  a.button.default,
+  a.button.btn-primary,
+  a.button.button-primary
+):hover {
+  background-color: #166534 !important;
+  color: #FFFFFF !important;
+}
+html[data-theme] body :is(
+  #content .object-tools a:not(.addlink)
+) {
+  color: var(--color-text-primary) !important;
+  font-family: var(--font-sans, "Inter", "Segoe UI", sans-serif) !important;
+  font-size: .8125rem !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  text-decoration: none !important;
+}
+
+/* ---- 29. Canonical top-left sidebar toggle: identical placement on
+   Dashboard, Marketplace, Chat and every workspace page/role/theme ---- */
+html[data-theme] body :is(
+  #toggle-nav-sidebar.paperloop-sidebar-toggle,
+  .pl-clean-topbar .pl-clean-sidebar-toggle,
+  .institution-topbar .mobile-nav-toggle
+) {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 11px;
+  color: var(--color-text-secondary);
+  background: var(--color-card-bg);
+  cursor: pointer;
+}
+html[data-theme] body :is(
+  #toggle-nav-sidebar.paperloop-sidebar-toggle,
+  .pl-clean-topbar .pl-clean-sidebar-toggle,
+  .institution-topbar .mobile-nav-toggle
+):hover {
+  color: var(--color-primary);
+  background: var(--color-section-bg);
+  border-color: var(--color-primary);
+}
+html[data-theme] body :is(
+  #toggle-nav-sidebar.paperloop-sidebar-toggle,
+  .pl-clean-topbar .pl-clean-sidebar-toggle,
+  .institution-topbar .mobile-nav-toggle
+) .pl-icon {
+  width: 18px;
+  height: 18px;
+}
+@media (min-width: 1025px) {
+  html[data-theme] body #header.paperloop-admin-topbar,
+  html[data-theme] body:has(.paperloop-admin-dashboard) #header.paperloop-admin-topbar {
+    min-height: 64px;
+    padding-inline: 24px;
+  }
+  html[data-theme] body .institution-topbar {
+    min-height: 64px;
+    padding-inline: 24px;
+    align-items: center;
+  }
+  html[data-theme] body .pl-clean-topbar { column-gap: 14px; }
+  html[data-theme] body .institution-topbar:not(.pl-clean-topbar) {
+    display: flex;
+    gap: 14px;
+  }
+  html[data-theme] body .institution-topbar:not(.pl-clean-topbar) .mobile-nav-toggle {
+    order: -1;
+    margin-left: 0;
+  }
+  html[data-theme] body .institution-topbar:not(.pl-clean-topbar) .topbar-context { flex: 1 1 auto; }
+  html[data-theme] body .institution-topbar:not(.pl-clean-topbar) nav { margin-left: auto; }
+  .paperloop-admin-topbar-left { gap: 14px; }
+}
+@media (max-width: 1024px) {
+  html[data-theme] body .institution-topbar.pl-clean-topbar { column-gap: 14px !important; }
+}
+
+/* ---- 30. Page title rows: heading and green action buttons never
+   collide — one grid row, >=16px separation on every admin page.
+   #content-main is display:contents so .object-tools (nested inside it
+   by Django) becomes a grid item beside the h1 instead of floating. ---- */
+#content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 16px;
+  align-items: center;
+}
+#content > h1 {
+  grid-column: 1;
+  min-width: 0;
+}
+#content-main { display: contents; }
+#content-main > .object-tools {
+  grid-column: 2;
+  grid-row: 1;
+  float: none;
+  margin: 0;
+}
+#content-main > .object-tools a {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+#content > :not(h1):not(#content-main),
+#content-main > :not(.object-tools) {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+/* ---- 31. Filter panels: collapsed by default behind a Filter button,
+   table/results take the full width until the panel is opened ---- */
+.paperloop-filter-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  color: var(--color-text-primary);
+  background: var(--color-card-bg);
+  font-family: var(--font-sans, "Inter", "Segoe UI", sans-serif);
+  font-size: .8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+.paperloop-filter-toggle:hover,
+.paperloop-filter-toggle.is-open {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+  background: var(--color-section-bg);
+}
+.paperloop-filter-toggle .paperloop-filter-icon { width: 16px; height: 16px; flex: 0 0 16px; }
+.paperloop-filter-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  color: #FFFFFF;
+  background: var(--color-primary);
+  font-size: .68rem;
+  font-weight: 700;
+  line-height: 1;
+}
+#toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+#changelist-filter { display: none; }
+#changelist-filter.is-open { display: block; }
+#changelist:not(:has(> #changelist-filter.is-open)) .changelist-form-container {
+  float: none;
+  width: 100% !important;
+}
+.recycler-filter-sidebar:not(.is-open) { display: none !important; }
+.row:has(> .recycler-filter-sidebar:not(.is-open)) > .col-lg-9 {
+  flex: 0 0 100%;
+  width: 100%;
+  max-width: 100%;
 }

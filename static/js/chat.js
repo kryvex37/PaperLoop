@@ -5,6 +5,13 @@
   }
 
   const form = document.querySelector("[data-chat-form]");
+  if (!form) {
+    const firstThread = document.querySelector(".chat-list-scroll a.chat-thread-item[href]");
+    if (firstThread) {
+      const target = new URL(firstThread.href, location.href);
+      if (target.pathname !== location.pathname) location.assign(target.href);
+    }
+  }
   const input = document.querySelector("[data-chat-input]");
   const sendBtn = document.querySelector("[data-chat-send]");
 

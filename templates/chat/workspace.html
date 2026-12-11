@@ -3,7 +3,7 @@
 
 {% block title %}Chat · PaperLoop{% endblock %}
 {% block extra_head %}
-  <link rel="stylesheet" href="{% static 'css/chat.css' %}?v=1">
+  <link rel="stylesheet" href="{% static 'css/chat.css' %}?v=2">
 {% endblock %}
 
 {% block topbar_workspace %}
@@ -14,7 +14,7 @@
 {% block body_class %}institution-body{% endblock %}
 
 {% block content %}
-<div class="container-fluid px-lg-4 py-4">
+<div class="container-fluid px-lg-4 py-4 pl-docked-page">
   <div class="row g-4">
     <!-- Role-aware Sidebar -->
     <div class="col-12 col-lg-3 col-xl-2">
@@ -151,7 +151,7 @@
                 name="body"
                 rows="1"
                 class="chat-input"
-                placeholder="Write a message... (Enter to send, Shift+Enter for new line)"
+                placeholder="Type a message..."
                 aria-label="Message body"
                 data-chat-input
                 required
@@ -175,5 +175,5 @@
   </div>
 </div>
 
-<script src="{% static 'js/chat.js' %}?v=1" defer></script>
+<script src="{% static 'js/chat.js' %}?v=2" defer></script>
 {% endblock %}

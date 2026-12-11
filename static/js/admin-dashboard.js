@@ -1,8 +1,6 @@
 (() => {
   "use strict";
 
-  const search = document.getElementById("nav-filter");
-  if (!search) return;
   const sidebar = document.getElementById("nav-sidebar");
   const sidebarToggle = document.getElementById("toggle-nav-sidebar");
 
@@ -170,10 +168,4 @@
     update();
   });
 
-  document.addEventListener("keydown", (event) => {
-    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
-      event.preventDefault();
-      search.focus();
-    }
-  });
 })();
